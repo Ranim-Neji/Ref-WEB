@@ -230,8 +230,7 @@ function renderDesignGallery() {
 
 function moveDesignCarousel(direction) {
   const isRtl = currentLanguage === 'ar';
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  $('#design-grid').scrollBy({ left: direction * $('#design-grid').clientWidth * (isRtl ? -1 : 1), behavior: motion });
+  $('#design-grid').scrollBy({ left: direction * $('#design-grid').clientWidth * (isRtl ? -1 : 1), behavior: 'auto' });
 }
 
 function renderSkills() {
