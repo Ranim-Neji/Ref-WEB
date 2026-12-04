@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit SEO YouTube — Agent Intelligent</title>
+  <style>
+    :root {
+      --bg: #0f1420;
+      --card: #1a2133;
+      --card-2: #212a40;
+      --border: #2e3a55;
+      --text: #e8ecf5;
+      --muted: #93a0bd;
+      --accent: #ff0033;
+      --accent-2: #4f8cff;
+      --ok: #2ecc71;
+      --warn: #f1c40f;
+      --err: #e74c3c;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, #1c2a52 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.9rem; letter-spacing: .5px; }
+    header h1 span { color: var(--accent); }
+    header p { color: var(--muted); margin-top: 6px; font-size: .95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(160deg, var(--card), var(--card-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .card h2 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); }
+
+    label { display: block; font-size: .82rem; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: .6px; }
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #141a2b;
+      color: var(--text);
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--accent-2); }
+    .hint { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+
+    .check { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .9rem; color: var(--muted); cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #b3001f);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .4px;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, opacity .2s;
+    }
+    button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,0,51,.35); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* ---- Animation d'audit ---- */
+    .anim { display: none; }
+    .anim.visible { display: block; }
+    .steps { list-style: none; margin-top: 10px; }
+    .steps li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 4px; font-size: .92rem; color: var(--muted);
+      border-bottom: 1px dashed var(--border);
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps .ico {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .8rem; flex-shrink: 0;
+      border: 2px solid var(--border); color: var(--muted);
+      transition: all .3s;
+    }
+    .steps li.actif { color: var(--text); }
+    .steps li.actif .ico {
+      border-color: var(--accent-2); color: var(--accent-2);
+      animation: spin 1s linear infinite;
+    }
+    .steps li.termine { color: var(--text); }
+    .steps li.termine .ico { border-color: var(--ok); color: #062; background: rgba(46,204,113,.15); animation: none; }
+    .steps li.erreur { color: var(--err); }
+    .steps li.erreur .ico { border-color: var(--err); color: var(--err); animation: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner-bar {
+      height: 6px; border-radius: 6px; margin-top: 14px; overflow: hidden;
+      background: var(--border); position: relative;
+    }
+    .spinner-bar::after {
+      content: ''; position: absolute; inset: 0; width: 40%;
+      background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+      animation: slide 1.2s ease-in-out infinite;
+    }
+    @keyframes slide { 0% { transform: translateX(-100%);} 100% { transform: translateX(350%);} }
+
+    /* ---- Panneau de tracage ---- */
+    .trace-panel { position: sticky; top: 20px; }
+    .trace-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .trace-head h2 { margin-bottom: 0; }
+    .btn-clear {
+      width: auto !important; margin: 0 !important; padding: 6px 14px !important;
+      font-size: .8rem !important; background: var(--card-2) !important;
+      border: 1px solid var(--border) !important; border-radius: 8px !important;
+    }
+    .trace-list {
+      list-style: none; max-height: 62vh; overflow-y: auto;
+      font-family: 'Consolas', 'Courier New', monospace; font-size: .78rem;
+      background: #0b0f1a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px;
+    }
+    .trace-list li { padding: 6px 8px; border-bottom: 1px solid #1c2337; display: flex; gap: 8px; }
+    .trace-list li:last-child { border-bottom: none; }
+    .trace-list .ts { color: #5a6780; flex-shrink: 0; }
+    .trace-list .st-ok { color: var(--ok); }
+    .trace-list .st-erreur { color: var(--err); }
+    .trace-list .st-avertissement { color: var(--warn); }
+    .trace-list .st-info { color: var(--accent-2); }
+    .trace-empty { color: var(--muted); font-size: .85rem; padding: 14px 4px; }
+
+    /* ---- Rapport ---- */
+    .rapport { display: none; }
+    .rapport.visible { display: block; }
+    .section { margin-bottom: 26px; }
+    .section > h3 {
+      font-size: .95rem; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--accent-2); margin-bottom: 10px;
+      border-left: 3px solid var(--accent-2); padding-left: 10px;
+    }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 10px; }
+    .meta-item { background: #141a2b; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .meta-item .k { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .meta-item .v { font-size: 1rem; font-weight: 700; margin-top: 4px; word-break: break-all; }
+    .video-card {
+      background: #141a2b; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 14px; display: flex; gap: 16px;
+    }
+    .video-card img { width: 168px; height: 94px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    @media (max-width: 640px) { .video-card { flex-direction: column; } .video-card img { width: 100%; height: auto; } }
+    .video-card .vt { font-weight: 700; font-size: 1rem; }
+    .video-card .vu { color: var(--accent-2); font-size: .82rem; word-break: break-all; }
+    .score {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: .8rem; font-weight: 700; margin-top: 6px;
+      background: rgba(79,140,255,.15); color: var(--accent-2); border: 1px solid var(--accent-2);
+    }
+    .stats { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+    ul.liste { margin: 8px 0 0 18px; }
+    ul.liste li { margin-bottom: 6px; font-size: .9rem; line-height: 1.5; }
+    .badge {
+      display: inline-block; padding: 2px 10px; border-radius: 20px;
+      font-size: .75rem; font-weight: 700; margin-right: 6px;
+    }
+    .b-haute { background: rgba(231,76,60,.15); color: var(--err); border: 1px solid var(--err); }
+    .b-moyenne { background: rgba(241,196,15,.15); color: var(--warn); border: 1px solid var(--warn); }
+    .b-basse { background: rgba(46,204,113,.15); color: var(--ok); border: 1px solid var(--ok); }
+    .rec { background: #141a2b; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .rec .justif { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+    .titre-alt {
+      background: #141a2b; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-bottom: 10px; font-size: .9rem;
+    }
+    .titre-alt .alt { color: var(--ok); }
+    .desc-opt {
+      background: #0d1322; border-left: 3px solid var(--ok); border-radius: 8px;
+      padding: 10px 12px; margin-top: 8px; font-size: .85rem; color: var(--muted);
+      white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow-y: auto;
+    }
+    .erreur-box {
+      display: none; background: rgba(231,76,60,.12); border: 1px solid var(--err);
+      color: #ffb3ab; border-radius: 10px; padding: 14px; margin-top: 14px; font-size: .9rem;
+    }
+    .erreur-box.visible { display: block; }
+    .ok-box {
+      background: rgba(46,204,113,.1); border: 1px solid var(--ok);
+      color: #b8f5cd; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: .88rem;
+    }
+    footer { text-align: center; color: var(--muted); font-size: .75rem; margin-top: 30px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Audit SEO <span>YouTube</span> Intelligent</h1>
+    <p>Analyse SEO de chaînes publiques — max 2 vidéos — Google Apps Script + Gemini</p>
+  </header>
+
+  <div class="grid">
+    <!-- ================= COLONNE GAUCHE ================= -->
+    <div>
+      <div class="card">
+        <h2><span class="dot"></span> Paramètres de l'audit</h2>
+        <label for="urlChaine">URL de la chaîne YouTube</label>
+        <input type="text" id="urlChaine" placeholder="https://www.youtube.com/@ma-chaine ou /channel/UC..." autocomplete="off">
+        <p class="hint">Formats acceptés : <code>/channel/UC…</code> et <code>/@handle</code>. Chaîne publique uniquement.</p>
+
+        <label for="modele">Modèle Gemini</label>
+        <select id="modele">
+          <option value="">Automatique (propriété GEMINI_MODEL)</option>
+          <option value="gemini-flash-latest">Flash — gemini-flash-latest</option>
+          <option value="gemini-3.1-flash-lite">Flash Lite — gemini-3.1-flash-lite</option>
+          <option value="gemini-3.1-pro-preview">Pro Preview (quota strict)</option>
+          <option value="gemma-4-31b-it">Gemma — gemma-4-31b-it</option>
+          <option value="gemini-modele-retire-test">Modèle retiré (test HTTP 404)</option>
+        </select>
+
+        <label class="check">
+          <input type="checkbox" id="autoriserFallback" checked>
+          Autoriser le basculement automatique vers les modèles de secours
+        </label>
+
+        <button id="btnAnalyser">Analyser la chaîne</button>
+        <div class="erreur-box" id="zoneErreur"></div>
+      </div>
+
+      <!-- Animation -->
+      <div class="card anim" id="carteAnim">
+        <h2><span class="dot"></span> Audit en cours…</h2>
+        <div class="spinner-bar"></div>
+        <ul class="steps" id="listeEtapes">
+          <li data-etape="validation"><span class="ico">1</span> Validation de l'URL</li>
+          <li data-etape="videos"><span class="ico">2</span> Récupération des vidéos (max 2)</li>
+          <li data-etape="commentaires"><span class="ico">3</span> Analyse des commentaires</li>
+          <li data-etape="gemini"><span class="ico">4</span> Diagnostic SEO avec Gemini</li>
+          <li data-etape="rapport"><span class="ico">5</span> Préparation du rapport</li>
+        </ul>
+      </div>
+
+      <!-- Rapport -->
+      <div class="card rapport" id="carteRapport">
+        <h2><span class="dot"></span> Rapport SEO</h2>
+        <div id="contenuRapport"></div>
+      </div>
+    </div>
+
+    <!-- ================= COLONNE DROITE : TRACAGE ================= -->
+    <div class="card trace-panel">
+      <div class="trace-head">
+        <h2><span class="dot"></span> Traçage code (Dry Run)</h2>
+        <button class="btn-clear" id="btnEffacer">Effacer</button>
+      </div>
+      <ul class="trace-list" id="listeTrace"></ul>
+      <p class="trace-empty" id="traceVide">Aucune exécution pour le moment.</p>
+    </div>
+  </div>
+
+  <footer>TP2 — Techniques de référencement · ESSECT · Données publiques uniquement, aucun OAuth.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var btnAnalyser = document.getElementById('btnAnalyser');
+  var btnEffacer = document.getElementById('btnEffacer');
+  var inputUrl = document.getElementById('urlChaine');
+  var selectModele = document.getElementById('modele');
+  var checkFallback = document.getElementById('autoriserFallback');
+  var carteAnim = document.getElementById('carteAnim');
+  var carteRapport = document.getElementById('carteRapport');
+  var contenuRapport = document.getElementById('contenuRapport');
+  var listeTrace = document.getElementById('listeTrace');
+  var traceVide = document.getElementById('traceVide');
+  var zoneErreur = document.getElementById('zoneErreur');
+  var listeEtapes = document.getElementById('listeEtapes');
+  var enCours = false;
+
+  /* ---------- Utilitaires ---------- */
+
+  function echapperHtml(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function horodatage() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function ajouterTrace(etape, statut, details) {
+    traceVide.style.display = 'none';
+    var li = document.createElement('li');
+    var cls = statut === 'ok' ? 'st-ok' : (statut === 'erreur' ? 'st-erreur' : (statut === 'avertissement' ? 'st-avertissement' : 'st-info'));
+    li.innerHTML = '<span class="ts">' + horodatage() + '</span>' +
+      '<span class="' + cls + '">[' + echapperHtml(statut.toUpperCase()) + ']</span>' +
+      '<span>' + echapperHtml(etape) + (details ? ' — ' + echapperHtml(details) : '') + '</span>';
+    listeTrace.appendChild(li);
+    listeTrace.scrollTop = listeTrace.scrollHeight;
+  }
+
+  function ajouterTracesServeur(liste) {
+    if (!Array.isArray(liste)) { return; }
+    liste.forEach(function (t) {
+      if (t && t.etape) {
+        ajouterTrace(t.etape, t.statut || 'info', t.details || '');
+      }
+    });
+  }
+
+  /* ---------- Etapes d'animation ---------- */
+
+  function etapeActiver(nom) {
+    var li = listeEtapes.querySelector('li[data-etape="' + nom + '"]');
+    if (li) { li.classList.add('actif'); li.querySelector('.ico').textContent = '…'; }
+  }
+  function etapeTerminer(nom) {
+    var li = listeEtapes.querySelector('li[data-etape="' + nom + '"]');
+    if (li) { li.classList.remove('actif'); li.classList.add('termine'); li.querySelector('.ico').textContent = '✓'; }
+  }
+  function etapeErreur(nom) {
+    var li = listeEtapes.querySelector('li[data-etape="' + nom + '"]');
+    if (li) { li.classList.remove('actif'); li.classList.add('erreur'); li.querySelector('.ico').textContent = '✕'; }
+  }
+  function reinitialiserAnimation() {
+    Array.prototype.forEach.call(listeEtapes.children, function (li, i) {
+      li.classList.remove('actif', 'termine', 'erreur');
+      li.querySelector('.ico').textContent = String(i + 1);
+    });
+  }
+
+  function definirEtatControls(desactive) {
+    btnAnalyser.disabled = desactive;
+    inputUrl.disabled = desactive;
+    selectModele.disabled = desactive;
+    checkFallback.disabled = desactive;
+  }
+
+  function afficherErreur(message) {
+    zoneErreur.textContent = message;
+    zoneErreur.classList.add('visible');
+  }
+  function masquerErreur() {
+    zoneErreur.classList.remove('visible');
+    zoneErreur.textContent = '';
+  }
+
+  /* ---------- Appels serveur (google.script.run) ---------- */
+
+  function appelerServeur(fn, args) {
+    return new Promise(function (resolve, reject) {
+      var runner = google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(function (err) {
+          reject(new Error(typeof err === 'string' ? err : (err && err.message) ? err.message : 'Erreur serveur inconnue.'));
+        });
+      runner[fn].apply(runner, args);
+    });
+  }
+
+  /* ---------- Pipeline d'audit ---------- */
+
+  function executerAudit() {
+    var url = inputUrl.value.trim();
+    var modeleForce = selectModele.value;
+    var autoriserFallback = checkFallback.checked;
+
+    if (!url) {
+      afficherErreur('Veuillez saisir l\'URL d\'une chaîne YouTube publique.');
+      return;
+    }
+    masquerErreur();
+    carteRapport.classList.remove('visible');
+    contenuRapport.innerHTML = '';
+    carteAnim.classList.add('visible');
+    reinitialiserAnimation();
+    definirEtatControls(true);
+    enCours = true;
+    ajouterTrace('Demarrage de l\'audit', 'info', 'URL : ' + url + ' | modele : ' + (modeleForce || 'automatique') + ' | fallback : ' + (autoriserFallback ? 'oui' : 'non'));
+
+    var donnees = null;
+
+    // Etape 1 : recuperation des videos
+    etapeActiver('validation');
+    etapeActiver('videos');
+    appelerServeur('recupererVideosChaine', [url, 2])
+      .then(function (resVideos) {
+        ajouterTracesServeur(resVideos && resVideos.traceExecution);
+        etapeTerminer('validation');
+        if (!resVideos || !resVideos.ok) {
+          throw new Error((resVideos && resVideos.erreur) ? resVideos.erreur : 'Impossible de recuperer les videos de la chaine.');
+        }
+        etapeTerminer('videos');
+        if (!resVideos.videos || resVideos.videos.length === 0) {
+          throw new Error('Aucune video publique recente trouvee pour cette chaine.');
+        }
+        ajouterTrace('Videos collecte', 'ok', resVideos.videos.length + ' video(s) recue(s) : ' +
+          resVideos.videos.map(function (v) { return v.titre; }).join(' | '));
+        donnees = { chaine: resVideos.chaine, videos: resVideos.videos, commentaires: [] };
+        etapeActiver('commentaires');
+        return recupererCommentaires(donnees);
+      })
+      // Etape 3 : diagnostic Gemini
+      .then(function () {
+        etapeTerminer('commentaires');
+        etapeActiver('gemini');
+        var options = { modeleForce: modeleForce || null, autoriserFallback: autoriserFallback };
+        return appelerServeur('analyserAudit', [donnees, options]);
+      })
+      .then(function (resAudit) {
+        ajouterTracesServeur(resAudit && resAudit.traceExecution);
+        etapeTerminer('gemini');
+        if (!resAudit || !resAudit.ok || !resAudit.rapport) {
+          throw new Error((resAudit && resAudit.erreur) ? resAudit.erreur : 'Le diagnostic SEO a echoue.');
+        }
+        etapeActiver('rapport');
+        etapeTerminer('rapport');
+        afficherRapport(resAudit, donnees);
+        carteRapport.classList.add('visible');
+        carteRapport.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        ajouterTrace('Audit termine', 'ok', 'Rapport affiche (modele : ' + (resAudit.modeleUtilise || 'inconnu') + ').');
+      })
+      .catch(function (err) {
+        // Marquer l'etape en cours comme en erreur.
+        Array.prototype.forEach.call(listeEtapes.querySelectorAll('li.actif'), function (li) {
+          etapeErreur(li.getAttribute('data-etape'));
+        });
+        var message = err && err.message ? err.message : String(err);
+        ajouterTrace('Arret de l\'audit', 'erreur', message);
+        afficherErreur('Erreur : ' + message);
+      })
+      .then(function () {
+        carteAnim.classList.remove('visible');
+        definirEtatControls(false);
+        enCours = false;
+      });
+  }
+
+  /* Recupere les commentaires de chaque video, une par une. */
+  function recupererCommentaires(donnees) {
+    var videos = donnees.videos;
+    var index = 0;
+    function suivant() {
+      if (index >= videos.length) { return Promise.resolve(); }
+      var v = videos[index++];
+      return appelerServeur('recupererCommentairesVideo', [v.id, 10])
+        .then(function (resCom) {
+          ajouterTracesServeur(resCom && resCom.traceExecution);
+          if (resCom && resCom.ok) {
+            donnees.commentaires.push({ videoId: v.id, commentaires: resCom.commentaires || [] });
+            ajouterTrace('Commentaires ' + v.id, resCom.desactives ? 'avertissement' : 'ok',
+              resCom.desactives ? 'desactives sur cette video' : (resCom.commentaires || []).length + ' commentaire(s)');
+          } else {
+            ajouterTrace('Commentaires ' + v.id, 'avertissement',
+              (resCom && resCom.erreur) ? resCom.erreur : 'indisponibles');
+          }
+          return suivant();
+        });
+    }
+    return suivant();
+  }
+
+  /* ---------- Rendu du rapport ---------- */
+
+  function badgePriorite(p) {
+    var cle = String(p || '').toLowerCase();
+    var classe = cle.indexOf('haut') !== -1 ? 'b-haute' : (cle.indexOf('bas') !== -1 ? 'b-basse' : 'b-moyenne');
+    return '<span class="badge ' + classe + '">' + echapperHtml(p || 'moyenne') + '</span>';
+  }
+
+  function rendreListe(items) {
+    if (!Array.isArray(items) || items.length === 0) { return '<p style="color:var(--muted);font-size:.88rem;">Aucun élément rapporté.</p>'; }
+    return '<ul class="liste">' + items.map(function (x) {
+      return '<li>' + echapperHtml(typeof x === 'object' ? JSON.stringify(x) : x) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function afficherRapport(resAudit, donnees) {
+    var r = resAudit.rapport;
+    var chaine = donnees.chaine || {};
+    var html = '';
+
+    // 1. Presentation de la chaine
+    html += '<div class="section"><h3>Présentation de la chaîne</h3><div class="meta-grid">' +
+      '<div class="meta-item"><div class="k">Nom</div><div class="v">' + echapperHtml(chaine.titre || 'Inconnue') + '</div></div>' +
+      '<div class="meta-item"><div class="k">URL</div><div class="v"><a href="' + echapperHtml(chaine.url || '#') + '" target="_blank" rel="noopener" style="color:var(--accent-2)">' + echapperHtml(chaine.url || '—') + '</a></div></div>' +
+      '<div class="meta-item"><div class="k">Date de l\'audit</div><div class="v">' + echapperHtml(horodatage()) + '</div></div>' +
+      '<div class="meta-item"><div class="k">Vidéos analysées</div><div class="v">' + (r.nbVideosAnalysees || donnees.videos.length) + ' / 2 max</div></div>' +
+      '</div></div>';
+
+    // 2. Synthese generale
+    var s = r.synthese || {};
+    html += '<div class="section"><h3>Synthèse générale</h3>' +
+      '<div class="ok-box">Modèle utilisé : <strong>' + echapperHtml(resAudit.modeleUtilise || r.modeleUtilise || 'inconnu') + '</strong></div>' +
+      '<p style="font-size:.92rem;line-height:1.6;">' + echapperHtml(s.diagnostic || '') + '</p>' +
+      '<h3 style="margin-top:16px;font-size:.85rem;color:var(--ok);border:none;padding:0;">Points forts</h3>' + rendreListe(s.pointsForts) +
+      '<h3 style="margin-top:16px;font-size:.85rem;color:var(--err);border:none;padding:0;">Faiblesses</h3>' + rendreListe(s.faiblesses) +
+      '</div>';
+
+    // 3. Audit des videos
+    html += '<div class="section"><h3>Audit des vidéos</h3>';
+    var analyses = Array.isArray(r.analysesVideos) ? r.analysesVideos : [];
+    analyses.forEach(function (a) {
+      var video = donnees.videos.find(function (v) { return v.id === a.id || v.titre === a.titre; }) || {};
+      var st = video.statistiques || {};
+      html += '<div class="video-card">' +
+        (video.miniature ? '<img src="' + echapperHtml(video.miniature) + '" alt="miniature">' : '') +
+        '<div style="flex:1;min-width:0;">' +
+        '<div class="vt">' + echapperHtml(a.titre || video.titre || 'Vidéo') + '</div>' +
+        '<a class="vu" href="' + echapperHtml(video.url || '#') + '" target="_blank" rel="noopener">' + echapperHtml(video.url || '') + '</a>' +
+        '<div class="stats">Vues : ' + (st.vues !== undefined ? st.vues : 'n/d') +
+        ' · Likes : ' + (st.likes !== undefined ? st.likes : 'n/d') +
+        ' · Commentaires : ' + (st.commentaires !== undefined ? st.commentaires : 'n/d') + '</div>' +
+        '<span class="score">Score SEO : ' + echapperHtml(a.score !== undefined ? a.score + '/100' : 'n/d') + '</span>' +
+        '<p style="font-size:.88rem;margin-top:8px;line-height:1.55;color:var(--muted);">' + echapperHtml(a.observations || '') + '</p>' +
+        rendreListe(a.conseils) +
+        '</div></div>';
+    });
+    html += '</div>';
+
+    // 4. Commentaires
+    var tc = r.themesCommentaires || {};
+    html += '<div class="section"><h3>Commentaires</h3>' +
+      '<h3 style="font-size:.85rem;color:var(--accent-2);border:none;padding:0;margin-bottom:6px;">Questions des viewers</h3>' + rendreListe(tc.questions) +
+      '<h3 style="font-size:.85rem;color:var(--accent-2);border:none;padding:0;margin:14px 0 6px;">Thèmes récurrents</h3>' + rendreListe(tc.themesRecurrents) +
+      '</div>';
+
+    // 5. Optimisations / propositions SEO
+    html += '<div class="section"><h3>Optimisations SEO</h3>';
+    var props = Array.isArray(r.propositionsSEO) ? r.propositionsSEO : [];
+    if (props.length === 0) {
+      html += '<p style="color:var(--muted);font-size:.88rem;">Aucune proposition retournée.</p>';
+    }
+    props.forEach(function (p) {
+      var video = donnees.videos.find(function (v) { return v.id === p.videoId; }) || {};
+      html += '<div class="titre-alt"><strong>' + echapperHtml(video.titre || ('Vidéo ' + (p.videoId || ''))) + '</strong>' +
+        '<div style="margin-top:8px;">Titres alternatifs :</div><ul class="liste">' +
+        (Array.isArray(p.titresAlternatifs) ? p.titresAlternatifs : []).map(function (t) {
+          return '<li class="alt">' + echapperHtml(t) + '</li>';
+        }).join('') + '</ul>' +
+        '<div style="margin-top:8px;">Description optimisée :</div>' +
+        '<div class="desc-opt">' + echapperHtml(p.descriptionOptimisee || '') + '</div></div>';
+    });
+    html += '</div>';
+
+    // 6. Plan d'action
+    html += '<div class="section"><h3>Plan d\'action</h3>';
+    var recs = Array.isArray(r.recommandations) ? r.recommandations : [];
+    if (recs.length === 0) {
+      html += '<p style="color:var(--muted);font-size:.88rem;">Aucune recommandation retournée.</p>';
+    }
+    recs.forEach(function (rec) {
+      html += '<div class="rec">' + badgePriorite(rec.priorite) +
+        '<strong>' + echapperHtml(rec.action || '') + '</strong>' +
+        (rec.justification ? '<div class="justif">' + echapperHtml(rec.justification) + '</div>' : '') + '</div>';
+    });
+    html += '</div>';
+
+    // 7. Methode et limites
+    var lim = r.limites || {};
+    html += '<div class="section"><h3>Méthode et limites</h3><div class="meta-grid">' +
+      '<div class="meta-item"><div class="k">Taille de l\'échantillon</div><div class="v" style="font-size:.85rem">' + echapperHtml(lim.tailleEchantillon || '') + '</div></div>' +
+      '<div class="meta-item"><div class="k">Vidéos / Commentaires analysés</div><div class="v" style="font-size:.85rem">' +
+        (r.nbVideosAnalysees || 0) + ' vidéos · ' + (r.nbCommentairesAnalyses || 0) + ' commentaires</div></div>' +
+      '<div class="meta-item"><div class="k">Modèle</div><div class="v" style="font-size:.85rem">' + echapperHtml(resAudit.modeleUtilise || 'inconnu') + '</div></div>' +
+      '</div>' +
+      '<h3 style="font-size:.85rem;margin-top:14px;color:var(--warn);border:none;padding:0;">Données indisponibles / non estimées</h3>' +
+      rendreListe(lim.donneesIndisponibles) +
+      '<p class="hint" style="margin-top:10px;">Sources : YouTube Data API v3 (données publiques) + Gemini API. ' +
+      'Aucun OAuth, aucune statistique privée (CTR, impressions, rétention) inventée.</p>' +
+      '</div>';
+
+    contenuRapport.innerHTML = html;
+  }
+
+  /* ---------- Evenements ---------- */
+
+  btnAnalyser.addEventListener('click', function () {
+    if (!enCours) { executerAudit(); }
+  });
+  inputUrl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !enCours) { executerAudit(); }
+  });
+  btnEffacer.addEventListener('click', function () {
+    listeTrace.innerHTML = '';
+    traceVide.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
