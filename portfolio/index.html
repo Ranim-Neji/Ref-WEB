@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ranim Neji — Software Developer, Full-Stack Web & Mobile, AI Enthusiast." />
+    <meta name="theme-color" content="#260810" />
+    <meta property="og:title" content="Ranim Neji — Software Developer" />
+    <meta property="og:description" content="A portfolio of web, mobile, desktop, and AI-assisted software projects." />
+    <meta property="og:type" content="website" />
+    <title>Ranim Neji — Software Developer</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+    <div class="site-shell">
+      <div class="ambient ambient-one" aria-hidden="true"></div>
+      <div class="ambient ambient-two" aria-hidden="true"></div>
+      <div class="grid-noise" aria-hidden="true"></div>
+
+      <header class="site-header" id="top">
+        <a class="brand" href="#top" aria-label="Ranim Neji home">
+          <span class="brand-mark"><span>R</span><span>N</span></span>
+          <span class="brand-copy"><strong>Ranim Neji</strong><small>software developer</small></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#skills" data-i18n="nav.skills">Skills</a>
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <label class="language-picker">
+            <span class="sr-only" data-i18n="languageLabel">Choose language</span>
+            <select id="language-select" aria-label="Choose language">
+              <option value="en">EN</option>
+              <option value="fr">FR</option>
+              <option value="ar">AR</option>
+            </select>
+          </label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+          <a class="button button-small button-outline desktop-cta" href="#contact" data-i18n="nav.cta">Let’s talk</a>
+          <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a class="button button-small button-gradient" href="#contact" data-i18n="nav.cta">Let’s talk</a>
+      </div>
+
+      <main id="main-content">
+        <section class="hero section-wrap" aria-labelledby="hero-title">
+          <div class="hero-copy reveal">
+            <div class="eyebrow"><span class="status-dot"></span><span data-i18n="hero.eyebrow">HELLO, I’M RANIM NEJI</span></div>
+            <h1 id="hero-title" data-i18n="hero.title">Building digital solutions through <em>code & creativity.</em></h1>
+            <p class="hero-lede" data-i18n="hero.lede">Software development student at ESSECT, exploring the intersection of web technologies, mobile applications, databases and artificial intelligence.</p>
+            <div class="hero-actions">
+              <a class="button button-gradient" href="#projects" data-i18n="hero.primary">Explore my work <span aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="/Ranim-Neji-CV.pdf" download data-i18n="hero.cv">Download my CV <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-meta">
+              <div class="availability"><span class="pulse-ring"></span><span data-i18n="hero.availability">Open to PFE internship opportunities — 2027</span></div>
+              <div class="hero-socials" aria-label="Social links">
+                <a href="https://github.com/Ranim-Neji" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+                <a href="https://www.linkedin.com/in/ranimneji/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
+              </div>
+            </div>
+            <article class="linkedin-id-card reveal reveal-delay" aria-label="LinkedIn profile identity">
+              <div class="linkedin-id-banner" aria-hidden="true"></div>
+              <div class="linkedin-id-content">
+                <img class="linkedin-id-avatar" src="/assets/linkedin/ranim-profile.jpg" alt="Ranim Neji profile photo" />
+                <div class="linkedin-id-copy"><span class="mono-label" data-i18n="identity.label">LINKEDIN ID</span><h2>Ranim Neji</h2><p data-i18n="identity.headline">Business Computing Student</p><small data-i18n="identity.location">Le Bardo, Tunis, Tunisia</small></div>
+                <a class="linkedin-id-link" href="https://www.linkedin.com/in/ranimneji/" target="_blank" rel="noreferrer" data-i18n="identity.cta">View LinkedIn profile <span>↗</span></a>
+              </div>
+            </article>
+          </div>
+
+          <div class="hero-visual reveal reveal-delay" aria-label="Abstract developer workspace illustration">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="visual-card visual-card-main">
+              <div class="window-bar"><span></span><span></span><span></span><small>ranim / portfolio</small></div>
+              <div class="code-screen">
+                <div class="code-line"><i class="code-purple">const</i> <b>future</b> <span>=</span> <em>“in progress”</em></div>
+                <div class="code-line indent"><i class="code-coral">build</i><span>(</span><b>ideas</b><span>);</span></div>
+                <div class="code-line muted"><span>//</span> web · mobile · AI</div>
+                <div class="code-line"><i class="code-yellow">return</i> <span class="code-glow">impact</span><span>;</span></div>
+              </div>
+              <div class="visual-footer"><span>ESSECT / 2027</span><span class="mini-signal"><b></b><b></b><b></b><b></b></span></div>
+            </div>
+            <div class="floating-chip chip-top"><span class="chip-icon">✦</span><span>full-stack</span></div>
+            <div class="floating-chip chip-bottom"><span class="chip-icon">AI</span><span>curious by design</span></div>
+            <div class="visual-index">01 <span>/</span> 04</div>
+          </div>
+        </section>
+
+        <section class="marquee-band" aria-label="Areas of interest">
+          <div class="marquee-track"><span>SOFTWARE DEVELOPMENT</span><b>✦</b><span>FULL-STACK WEB</span><b>✦</b><span>MOBILE APPLICATIONS</span><b>✦</b><span>ARTIFICIAL INTELLIGENCE</span><b>✦</b><span>SOFTWARE DEVELOPMENT</span><b>✦</b><span>FULL-STACK WEB</span><b>✦</b></div>
+        </section>
+
+        <section class="section-wrap about-section" id="about" aria-labelledby="about-title">
+          <div class="section-heading reveal"><span class="section-number">01</span><div><p class="section-kicker" data-i18n="about.kicker">A little context</p><h2 id="about-title" data-i18n="about.title">Curious about how systems <em>come alive.</em></h2></div></div>
+          <div class="about-grid">
+            <div class="about-lead reveal"><p data-i18n="about.lead">I’m a third-year Information Systems student at ESSECT, building websites, dashboards and digital products across software engineering, web development and AI-assisted workflows.</p><p data-i18n="about.body">My projects move between web, desktop and mobile environments — often with a shared backend, a clear business logic, and a collaborative Agile mindset. I’m especially interested in how thoughtful systems and AI-assisted features can make everyday work more useful.</p><a class="text-link" href="#contact" data-i18n="about.link">Let’s build something useful <span>→</span></a></div>
+            <div class="stat-grid reveal reveal-delay">
+              <div class="stat-card"><strong>3<span>+</span></strong><span data-i18n="about.statProjects">software & web projects</span></div>
+              <div class="stat-card"><strong>3</strong><span data-i18n="about.statEnvs">development environments</span></div>
+              <div class="stat-card"><strong>3<span>+</span></strong><span data-i18n="about.statYears">years of university training</span></div>
+              <div class="stat-card accent-stat"><strong>4</strong><span data-i18n="about.statLanguages">languages in progress</span></div>
+            </div>
+          </div>
+          <article class="linkedin-card reveal reveal-delay">
+            <a class="linkedin-cover" href="https://www.linkedin.com/posts/ranimneji_informatiquedegestion-softwaredevelopment-ugcPost-7508922084358602752-25O1/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer">
+              <img src="/assets/ranim-linkedin-study-cover.jpeg" alt="LinkedIn post cover explaining Informatique de gestion" loading="lazy" />
+              <span class="linkedin-cover-badge">LinkedIn ↗</span>
+            </a>
+            <div class="linkedin-copy">
+              <span class="mono-label" data-i18n="about.postLabel">FROM MY LINKEDIN</span>
+              <h3 data-i18n="about.postTitle">What I study — and what Informatique de gestion really means.</h3>
+              <p data-i18n="about.postBody">I shared a simple explanation of my field: where business understanding meets software, systems and digital problem-solving.</p>
+              <a class="text-link" href="https://www.linkedin.com/posts/ranimneji_informatiquedegestion-softwaredevelopment-ugcPost-7508922084358602752-25O1/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer" data-i18n="about.postCta">Read the post <span>↗</span></a>
+            </div>
+          </article>
+        </section>
+
+        <section class="section-wrap skills-section" id="skills" aria-labelledby="skills-title">
+          <div class="section-heading split-heading reveal"><span class="section-number">02</span><div><p class="section-kicker" data-i18n="skills.kicker">The toolkit</p><h2 id="skills-title" data-i18n="skills.title">Tools I use to turn <em>ideas into systems.</em></h2></div><p class="heading-note" data-i18n="skills.note">No arbitrary percentages — just the technologies I’ve worked with in real coursework, projects and team environments.</p></div>
+          <div class="skill-layout">
+            <div class="skill-feature reveal"><div class="skill-feature-top"><span class="skill-orb">{ }</span><span class="mono-label">01 / core</span></div><h3 data-i18n="skills.featureTitle">Build the logic.<br /><em>Then make it feel simple.</em></h3><p data-i18n="skills.featureBody">From MVC structure to secure database access, I like understanding what happens behind the interface.</p><div class="skill-tags"><span>PHP</span><span>Java</span><span>JavaScript</span><span>SQL</span><span>Dart</span></div></div>
+            <div class="skill-categories" id="skill-categories"></div>
+          </div>
+        </section>
+
+        <section class="section-wrap projects-section" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading split-heading reveal"><span class="section-number">03</span><div><p class="section-kicker" data-i18n="projects.kicker">Selected work</p><h2 id="projects-title" data-i18n="projects.title">Projects with a <em>point of view.</em></h2></div><p class="heading-note" data-i18n="projects.note">A mix of team-built products, platform logic, and experiments with intelligent features.</p></div>
+          <div class="projects-grid" id="projects-grid"></div>
+        </section>
+
+        <section class="section-wrap github-section" id="github-projects" aria-labelledby="github-projects-title">
+          <div class="section-heading split-heading reveal"><span class="section-number">03C</span><div><p class="section-kicker" data-i18n="github.kicker">From GitHub</p><h2 id="github-projects-title" data-i18n="github.title">More work, <em>straight from the source.</em></h2></div><p class="heading-note" data-i18n="github.note">Selected public repositories from my GitHub profile, each with its own project cover and source link.</p></div>
+          <div class="github-grid">
+            <article class="github-card reveal"><a class="github-cover" href="https://github.com/Ranim-Neji/agri" target="_blank" rel="noreferrer"><img src="/assets/github-covers/agri.png" alt="AgriGuard GitHub repository cover" loading="lazy"><span>GitHub ↗</span></a><div class="github-card-body"><span class="mono-label">HTML · JAVASCRIPT</span><h3>AgriGuard</h3><p data-i18n="github.agri">Smart agriculture intelligence interface for field monitoring, detection and support.</p><a class="text-link" href="https://github.com/Ranim-Neji/agri" target="_blank" rel="noreferrer" data-i18n="github.open">Open repository <span>↗</span></a></div></article>
+            <article class="github-card reveal"><a class="github-cover" href="https://github.com/Ranim-Neji/laravel-presentation" target="_blank" rel="noreferrer"><img src="/assets/github-covers/laravel-presentation-1.png" alt="Laravel presentation repository cover" loading="lazy"><span>GitHub ↗</span></a><div class="github-card-body"><span class="mono-label">LARAVEL · RESOURCE</span><h3>Laravel Presentation</h3><p data-i18n="github.laravel">A presentation and guided learning resource for Laravel fundamentals and CRUD workflows.</p><a class="text-link" href="https://github.com/Ranim-Neji/laravel-presentation" target="_blank" rel="noreferrer" data-i18n="github.open">Open repository <span>↗</span></a></div></article>
+            <article class="github-card reveal"><a class="github-cover" href="https://github.com/Ranim-Neji/laravel-sparkle-show" target="_blank" rel="noreferrer"><img src="/assets/github-covers/laravel-sparkle-show.png" alt="Laravel Sparkle Show GitHub repository cover" loading="lazy"><span>GitHub ↗</span></a><div class="github-card-body"><span class="mono-label">TYPESCRIPT · REACT</span><h3>Laravel Sparkle Show</h3><p data-i18n="github.sparkle">An interactive, animated learning experience covering MVC, CRUD, installation and simulations.</p><a class="text-link" href="https://github.com/Ranim-Neji/laravel-sparkle-show" target="_blank" rel="noreferrer" data-i18n="github.open">Open repository <span>↗</span></a></div></article>
+            <article class="github-card reveal"><a class="github-cover" href="https://github.com/Ranim-Neji/Marketplace-Pro" target="_blank" rel="noreferrer"><img src="/assets/github-covers/Marketplace-Pro.png" alt="Marketplace Pro GitHub repository cover" loading="lazy"><span>GitHub ↗</span></a><div class="github-card-body"><span class="mono-label">LARAVEL · BLADE</span><h3>Marketplace Pro</h3><p data-i18n="github.marketplace">Multi-vendor Laravel 11 e-commerce platform with roles, recommendations, messaging and order flows.</p><a class="text-link" href="https://github.com/Ranim-Neji/Marketplace-Pro" target="_blank" rel="noreferrer" data-i18n="github.open">Open repository <span>↗</span></a></div></article>
+            <article class="github-card reveal"><a class="github-cover" href="https://github.com/Ranim-Neji/gp" target="_blank" rel="noreferrer"><img src="/assets/github-covers/gp.png" alt="TéléMed project repository cover" loading="lazy"><span>GitHub ↗</span></a><div class="github-card-body"><span class="mono-label">HTML · PRESENTATION</span><h3>TéléMed</h3><p data-i18n="github.telemed">A polished project presentation for a telemedicine concept, built as an interactive slide experience.</p><a class="text-link" href="https://github.com/Ranim-Neji/gp" target="_blank" rel="noreferrer" data-i18n="github.open">Open repository <span>↗</span></a></div></article>
+            <article class="github-card reveal"><a class="github-cover" href="https://github.com/Ranim-Neji/F1_Machine_Learning_Project" target="_blank" rel="noreferrer"><img src="/assets/github-covers/f1-machine-learning.png" alt="F1 Machine Learning Project repository cover" loading="lazy"><span>GitHub ↗</span></a><div class="github-card-body"><span class="mono-label">PYTHON · JUPYTER</span><h3>F1 Machine Learning Project</h3><p data-i18n="github.f1">Supervised machine learning on Formula 1 data from 2010–2024, with predictive modeling for podium finishes.</p><a class="text-link" href="https://github.com/Ranim-Neji/F1_Machine_Learning_Project" target="_blank" rel="noreferrer" data-i18n="github.open">Open repository <span>↗</span></a></div></article>
+          </div>
+        </section>
+
+        <section class="section-wrap media-section" id="project-demos" aria-labelledby="project-demos-title">
+          <div class="section-heading split-heading reveal"><span class="section-number">03B</span><div><p class="section-kicker" data-i18n="media.kicker">From LinkedIn</p><h2 id="project-demos-title" data-i18n="media.title">See the projects <em>in motion.</em></h2></div><p class="heading-note" data-i18n="media.note">Short demos published on my LinkedIn activity, from marketplace architecture to secure PHP platforms.</p></div>
+          <div class="media-grid">
+            <a class="media-card reveal" href="https://www.linkedin.com/feed/update/urn:li:activity:7468013654483894272/" target="_blank" rel="noreferrer"><span class="media-duration">02:50</span><span class="media-index">01</span><div class="media-icon">MP</div><h3 data-i18n="media.marketplaceTitle">Marketplace Pro</h3><p data-i18n="media.marketplaceBody">Multi-vendor Laravel 11 marketplace with Gemini recommendations, RBAC and protected tenant boundaries.</p><span class="text-link" data-i18n="media.watch">Watch on LinkedIn <span>↗</span></span></a>
+            <a class="media-card reveal" href="https://www.linkedin.com/feed/update/urn:li:activity:7450256649426079745/" target="_blank" rel="noreferrer"><span class="media-duration">00:38</span><span class="media-index">02</span><div class="media-icon">CRUD</div><h3 data-i18n="media.laravelTitle">Laravel CRUD resource</h3><p data-i18n="media.laravelBody">A structured learning resource explaining Laravel fundamentals and CRUD operations.</p><span class="text-link" data-i18n="media.watch">Watch on LinkedIn <span>↗</span></span></a>
+            <a class="media-card reveal" href="https://www.linkedin.com/feed/update/urn:li:activity:7437945515050307584/" target="_blank" rel="noreferrer"><span class="media-duration">00:49</span><span class="media-index">03</span><div class="media-icon">GM</div><h3 data-i18n="media.gamifyTitle">Gamify</h3><p data-i18n="media.gamifyBody">Neon gaming gear store combining a full-stack build, async APIs and product-focused pitching.</p><span class="text-link" data-i18n="media.watch">Watch on LinkedIn <span>↗</span></span></a>
+            <a class="media-card reveal" href="https://www.linkedin.com/feed/update/urn:li:activity:7436131387382071296/" target="_blank" rel="noreferrer"><span class="media-duration">02:08</span><span class="media-index">04</span><div class="media-icon">CH</div><h3 data-i18n="media.challengeTitle">ChallengeHub</h3><p data-i18n="media.challengeBody">MVC social platform demo with service-layer business logic, security controls and ranking features.</p><span class="text-link" data-i18n="media.watch">Watch on LinkedIn <span>↗</span></span></a>
+          </div>
+        </section>
+
+        <section class="section-wrap experience-section" id="experience" aria-labelledby="experience-title">
+          <div class="section-heading reveal"><span class="section-number">04</span><div><p class="section-kicker" data-i18n="experience.kicker">Beyond the code</p><h2 id="experience-title" data-i18n="experience.title">Learning by <em>showing up.</em></h2></div></div>
+          <div class="timeline">
+            <article class="timeline-item reveal"><div class="timeline-marker"><span></span></div><div class="timeline-date" data-i18n="experience.clubDate">SEP 2024 — PRESENT</div><div class="timeline-content"><span class="mono-label" data-i18n="experience.clubLabel">STUDENT ORGANIZATION</span><h3 data-i18n="experience.clubTitle">Infolab ESSECT Tech Club</h3><p data-i18n="experience.clubRole">Design Department</p><ul><li data-i18n="experience.clubOne">Created visual content for the club.</li><li data-i18n="experience.clubTwo">Participated in club activities and collaborative initiatives.</li><li data-i18n="experience.clubThree">Contributed to organizing “Freelance Now: The AI Era”.</li></ul></div></article>
+            <article class="timeline-item reveal"><div class="timeline-marker"><span></span></div><div class="timeline-date" data-i18n="experience.marketingDate">2020</div><div class="timeline-content"><span class="mono-label" data-i18n="experience.marketingLabel">STUDENT ORGANIZATION</span><h3 data-i18n="experience.marketingTitle">Tunivisions LPM</h3><p data-i18n="experience.marketingRole">Member · VP Marketing</p><ul><li data-i18n="experience.marketingOne">Contributed to a student organization through marketing and communication initiatives.</li><li data-i18n="experience.marketingTwo">Connected creative communication work with digital project thinking.</li></ul></div></article>
+            <article class="timeline-item reveal"><div class="timeline-marker"><span></span></div><div class="timeline-date" data-i18n="experience.hackDate">72 HOURS</div><div class="timeline-content"><span class="mono-label" data-i18n="experience.hackLabel">INTERNATIONAL HACKATHON</span><h3 data-i18n="experience.hackTitle">Smart2Gether — العساس</h3><p data-i18n="experience.hackRole">Intelligent security system for agricultural fields</p><ul><li data-i18n="experience.hackOne">Built a real-time concept for detecting fire risks, human intrusions and animal threats.</li><li data-i18n="experience.hackTwo">Worked with a five-person international team across Tunisia and Algeria.</li></ul></div></article>
+          </div>
+          <article class="recognition-card reveal"><div class="recognition-mark">✦</div><div><span class="mono-label" data-i18n="experience.recognitionLabel">RECOGNITION</span><h3 data-i18n="experience.recognitionTitle">Member of the Month · Infolab ESSECT</h3><p data-i18n="experience.recognitionBody">Recognized for consistent contribution and involvement in the student tech community.</p></div><a class="text-link" href="https://www.linkedin.com/in/ranimneji/" target="_blank" rel="noreferrer" data-i18n="experience.recognitionCta">View profile <span>↗</span></a></article>
+          <article class="smart2gether-card reveal">
+            <div class="smart2gether-copy"><span class="mono-label" data-i18n="experience.postLabel">FROM MY LINKEDIN</span><h3 data-i18n="experience.postTitle">72 hours. 5 strangers. 1 idea that could protect thousands of farmers.</h3><p data-i18n="experience.postBody">At the Smart2Gether ESSECTXEHEC Hackathon, my team and I created “العساس” — an intelligent security system for agricultural fields.</p><a class="text-link" href="https://www.linkedin.com/posts/ranimneji_hackathon-agritech-innovation-ugcPost-7449129321321058304-AVv5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer" data-i18n="experience.postCta">Read the LinkedIn post <span>↗</span></a></div>
+            <div class="smart2gether-gallery" aria-label="Smart2Gether hackathon photos"><a href="https://www.linkedin.com/posts/ranimneji_hackathon-agritech-innovation-ugcPost-7449129321321058304-AVv5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer"><img src="/assets/smart2gether/smart2gether-01.jpg" alt="Smart2Gether hackathon team on stage" loading="lazy" /></a><a href="https://www.linkedin.com/posts/ranimneji_hackathon-agritech-innovation-ugcPost-7449129321321058304-AVv5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer"><img src="/assets/smart2gether/smart2gether-03.jpg" alt="Smart2Gether team working together" loading="lazy" /></a><a href="https://www.linkedin.com/posts/ranimneji_hackathon-agritech-innovation-ugcPost-7449129321321058304-AVv5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer"><img src="/assets/smart2gether/smart2gether-04.jpg" alt="Smart2Gether hackathon group photo" loading="lazy" /></a><a href="https://www.linkedin.com/posts/ranimneji_hackathon-agritech-innovation-ugcPost-7449129321321058304-AVv5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFOIbKYBjJBmcwT861Tq-z20Q61aOU5ZM40" target="_blank" rel="noreferrer"><img src="/assets/smart2gether/smart2gether-05.jpg" alt="Smart2Gether team during the hackathon" loading="lazy" /></a></div>
+          </article>
+        </section>
+
+        <section class="section-wrap education-section" id="education" aria-labelledby="education-title">
+          <div class="section-heading reveal"><span class="section-number">05</span><div><p class="section-kicker" data-i18n="education.kicker">The foundation</p><h2 id="education-title" data-i18n="education.title">Information systems, <em>in practice.</em></h2></div></div>
+          <div class="education-grid">
+            <article class="education-card education-main reveal"><div class="education-top"><span class="mono-label">2024 — 2027</span><span class="edu-badge" data-i18n="education.inProgress">IN PROGRESS</span></div><h3 data-i18n="education.degree">Licence Nationale en Informatique de Gestion</h3><p data-i18n="education.school">ESSECT — Université de Tunis</p><div class="course-list"><span data-i18n="education.course1">Software engineering</span><span data-i18n="education.course2">Web programming</span><span data-i18n="education.course3">Databases & data warehouses</span><span data-i18n="education.course4">Information systems (ERP, CRM)</span><span data-i18n="education.course5">UML</span></div></article>
+            <article class="education-card education-secondary reveal reveal-delay"><div class="education-top"><span class="mono-label">2024</span></div><h3 data-i18n="education.bac">Baccalauréat Sciences Expérimentales</h3><p data-i18n="education.highSchool">Lycée Pilote Manouba</p><div class="education-mark">SCIENCES<br /><em>EXPÉRIMENTALES</em></div></article>
+          </div>
+        </section>
+
+        <section class="section-wrap learning-section" id="learning" aria-labelledby="learning-title">
+          <div class="section-heading split-heading reveal"><span class="section-number">06</span><div><p class="section-kicker" data-i18n="learning.kicker">Keep learning</p><h2 id="learning-title" data-i18n="learning.title">Certifications? <em>Only when verified.</em></h2></div><p class="heading-note" data-i18n="learning.note">Four verified certificates and course-completion records, read from my shared certificate folder.</p></div>
+          <div class="certificates-grid" id="certificates-grid" aria-live="polite"></div>
+          <article class="certificate-posts reveal"><div><span class="mono-label" data-i18n="learning.linkedinLabel">FROM MY LINKEDIN</span><h3 data-i18n="learning.linkedinTitle">Certificate milestones I shared publicly</h3><p data-i18n="learning.linkedinBody">I also shared the Smart2Gether GLINT Hackathon selection and the Excellentia International Institute training journey on LinkedIn.</p></div><a class="button button-outline" href="https://www.linkedin.com/search/results/content/?keywords=Smart2Gether%20Ranim%20Neji" target="_blank" rel="noreferrer" data-i18n="learning.linkedinCta">View LinkedIn activity ↗</a></article>
+        </section>
+
+        <section class="section-wrap contact-section" id="contact" aria-labelledby="contact-title">
+          <div class="contact-panel reveal">
+            <div class="contact-intro"><span class="section-number">07</span><p class="section-kicker" data-i18n="contact.kicker">Start a conversation</p><h2 id="contact-title" data-i18n="contact.title">Have a project in mind?<br /><em>Let’s build something together.</em></h2><p data-i18n="contact.body">Looking for a PFE internship where I can learn fast, contribute thoughtfully, and ship useful software.</p><div class="contact-details"><a href="mailto:ranimneji12@gmail.com">ranimneji12@gmail.com <span>↗</span></a><a href="tel:+21699904991">+216 99 904 991 <span>↗</span></a><span data-i18n="contact.location">Tunis, Tunisia</span></div></div>
+            <form class="contact-form" id="contact-form"><div class="form-row"><label><span data-i18n="contact.name">Full name</span><input type="text" name="name" required autocomplete="name" /></label><label><span data-i18n="contact.email">Email</span><input type="email" name="email" required autocomplete="email" /></label></div><label><span data-i18n="contact.subject">Subject</span><input type="text" name="subject" required /></label><label><span data-i18n="contact.message">Message</span><textarea name="message" rows="5" required></textarea></label><div class="form-bottom"><button class="button button-gradient" type="submit" data-i18n="contact.send">Open email draft <span aria-hidden="true">↗</span></button><p class="form-note" data-i18n="contact.note">This opens your email app with a prefilled message.</p></div><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer"><div class="footer-brand"><span class="brand-mark"><span>R</span><span>N</span></span><div><strong>Ranim Neji</strong><small data-i18n="footer.role">Software Developer · Tunis, Tunisia</small></div></div><p data-i18n="footer.copy">© 2026 Ranim Neji. All rights reserved.</p><div class="footer-links"><a href="https://github.com/Ranim-Neji" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/ranimneji/" target="_blank" rel="noreferrer">LinkedIn</a><a href="mailto:ranimneji12@gmail.com">Email</a></div></footer>
+    </div>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close icon-button" id="dialog-close" type="button" aria-label="Close project details">×</button><div class="dialog-content"><div class="dialog-visual" id="dialog-visual"></div><div class="dialog-copy"><span class="mono-label" id="dialog-label"></span><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="dialog-block"><span class="dialog-caption" data-i18n="dialog.stack">STACK</span><div class="dialog-tags" id="dialog-stack"></div></div><div class="dialog-block"><span class="dialog-caption" data-i18n="dialog.details">DETAILS</span><ul id="dialog-features"></ul></div><div class="dialog-footer"><a class="button button-outline" href="https://github.com/Ranim-Neji" target="_blank" rel="noreferrer" data-i18n="dialog.github">Open GitHub profile ↗</a><span class="dialog-note" data-i18n="dialog.noRepo">Project repository link not provided.</span></div></div></div></dialog>
+    <dialog class="lightbox" id="lightbox" aria-label="Expanded project visual"><button class="dialog-close icon-button" id="lightbox-close" type="button" aria-label="Close image">×</button><div id="lightbox-content"></div></dialog>
+    <script src="/script.js" defer></script>
+  </body>
+</html>

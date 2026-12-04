@@ -1,0 +1,9 @@
+{
+  "name": "Ranim Neji — Portfolio",
+  "short_name": "Ranim Neji",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100B16",
+  "theme_color": "#C91C7A",
+  "icons": [{ "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
