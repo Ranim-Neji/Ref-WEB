@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#17102B"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7CF5FF"/>
+      <stop offset=".52" stop-color="#8B6CFF"/>
+      <stop offset="1" stop-color="#FF4FC8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(430 0 0 300 920 280)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#653EFF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#653EFF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#A8A9FF" stroke-opacity=".08"/>
+    </pattern>
+    <filter id="softGlow" x="170" y="130" width="950" height="430" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#glow)" d="M0 0h1200v630H0z"/>
+  <ellipse cx="903" cy="319" fill="#795BFF" fill-opacity=".26" filter="url(#softGlow)" rx="150" ry="115"/>
+  <circle cx="1018" cy="146" r="82" stroke="#7CF5FF" stroke-opacity=".14"/>
+  <circle cx="1018" cy="146" r="120" stroke="#FF4FC8" stroke-opacity=".1"/>
+  <path d="M82 124h92" stroke="url(#neon)" stroke-width="5" stroke-linecap="round"/>
+  <text x="82" y="218" fill="#F5F4FF" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">GAMIFY</text>
+  <text x="86" y="270" fill="#B5B5D0" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">NEON GAMING GEAR STORE</text>
+  <text x="86" y="506" fill="#898AA8" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">FULL-STACK PROJECT DEMO</text>
+  <path d="M86 534h390" stroke="#FFFFFF" stroke-opacity=".15"/>
+  <text x="86" y="572" fill="#7CF5FF" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">GAMING  /  GEAR  /  EXPERIENCE</text>
+  <g transform="translate(560 171)">
+    <path d="M166 64c-45 0-78 16-96 48-15 26-28 68-40 126-8 39 36 62 67 36l57-48h200l57 48c31 26 75 3 67-36-12-58-25-100-40-126-18-32-51-48-96-48H166Z" fill="#11172C" stroke="url(#neon)" stroke-width="5"/>
+    <path d="M121 190h72M157 154v72" stroke="#7CF5FF" stroke-linecap="round" stroke-width="13"/>
+    <circle cx="359" cy="164" r="14" fill="#FF4FC8"/>
+    <circle cx="403" cy="204" r="14" fill="#7CF5FF"/>
+    <circle cx="403" cy="124" r="14" fill="#8B6CFF"/>
+    <circle cx="447" cy="164" r="14" fill="#FFCF70"/>
+    <circle cx="290" cy="156" r="10" fill="#252A45" stroke="#7779A3" stroke-width="3"/>
+    <circle cx="290" cy="202" r="10" fill="#252A45" stroke="#7779A3" stroke-width="3"/>
+    <path d="M220 280h220" stroke="url(#neon)" stroke-linecap="round" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="628" rx="26" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2"/>
+</svg>

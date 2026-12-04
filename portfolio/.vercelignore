@@ -1,0 +1,5 @@
+graphic*
+*.md
+app.config.ts
+manus-routes.json
+.dist

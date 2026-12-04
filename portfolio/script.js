@@ -9,6 +9,7 @@ const translations = {
     projects: { kicker: 'Selected work', title: 'Projects with a point of view.', note: 'A mix of team-built products, platform logic, and experiments with intelligent features.' },
     github: { kicker: 'From GitHub', title: 'More work, straight from the source.', note: 'Selected public repositories from my GitHub profile, each with its own project cover and source link.', agri: 'Smart agriculture intelligence interface for field monitoring, detection and support.', laravel: 'A presentation and guided learning resource for Laravel fundamentals and CRUD workflows.', sparkle: 'An interactive, animated learning experience covering MVC, CRUD, installation and simulations.', marketplace: 'Multi-vendor Laravel 11 e-commerce platform with roles, recommendations, messaging and order flows.', telemed: 'A polished project presentation for a telemedicine concept, built as an interactive slide experience.', f1: 'Supervised machine learning on Formula 1 data from 2010–2024, with predictive modeling for podium finishes.', open: 'Open repository' },
     media: { kicker: 'From LinkedIn', title: 'See the projects in motion.', note: 'Short demos published on my LinkedIn activity, from marketplace architecture to secure PHP platforms.', marketplaceTitle: 'Marketplace Pro', marketplaceBody: 'Multi-vendor Laravel 11 marketplace with Gemini recommendations, RBAC and protected tenant boundaries.', laravelTitle: 'Laravel CRUD resource', laravelBody: 'A structured learning resource explaining Laravel fundamentals and CRUD operations.', gamifyTitle: 'Gamify', gamifyBody: 'Neon gaming gear store combining a full-stack build, async APIs and product-focused pitching.', challengeTitle: 'ChallengeHub', challengeBody: 'MVC social platform demo with service-layer business logic, security controls and ranking features.', watch: 'Watch on LinkedIn' },
+    design: { kicker: 'Graphic design', title: 'Small visuals. <em>Growing ideas.</em>', note: 'Dated work follows the event dates shown; pieces without a visible date follow.', undated: 'DATE NOT SHOWN', bakingType: 'PRODUCT TEASER', bakingTitle: 'Baking Soon teaser', bakingDescription: 'A warm-toned pre-launch visual for Brama Homemade Sweets, featuring an 80% progress-bar concept.', kickOffType: 'EVENT POSTER', kickOffTitle: 'Hackathon Kick-Off', kickOffDescription: 'Promotional artwork for Hackathon Mart Ether Tunisia\u2013Algeria, with the event date and details.', gamingType: 'TOURNAMENT PROMOTION', gamingTitle: 'Gaming tournament poster', gamingDescription: 'A bold tournament poster pairing the schedule with neon gaming imagery.', acquisitionType: 'CAMPAIGN POSTER', acquisitionTitle: 'The AI Acquisition System', acquisitionDescription: 'A promotional visual for an e-commerce and AI-powered client acquisition event.' },
     experience: { kicker: 'Beyond the code', title: 'Learning by showing up.', clubDate: 'SEP 2024 — PRESENT', clubLabel: 'STUDENT ORGANIZATION', clubTitle: 'Infolab ESSECT Tech Club', clubRole: 'Design Department', clubOne: 'Created visual content for the club.', clubTwo: 'Participated in club activities and collaborative initiatives.', clubThree: 'Contributed to organizing “Freelance Now: The AI Era”.', marketingDate: '2020', marketingLabel: 'STUDENT ORGANIZATION', marketingTitle: 'Tunivisions LPM', marketingRole: 'Member · VP Marketing', marketingOne: 'Contributed to a student organization through marketing and communication initiatives.', marketingTwo: 'Connected creative communication work with digital project thinking.', recognitionLabel: 'RECOGNITION', recognitionTitle: 'Member of the Month · Infolab ESSECT', recognitionBody: 'Recognized for consistent contribution and involvement in the student tech community.', recognitionCta: 'View profile', hackDate: '72 HOURS', hackLabel: 'INTERNATIONAL HACKATHON', hackTitle: 'Smart2Gether — العساس', hackRole: 'Intelligent security system for agricultural fields', hackOne: 'Built a real-time concept for detecting fire risks, human intrusions and animal threats.', hackTwo: 'Worked with a five-person international team across Tunisia and Algeria.', postLabel: 'FROM MY LINKEDIN', postTitle: '72 hours. 5 strangers. 1 idea that could protect thousands of farmers.', postBody: 'At the Smart2Gether ESSECTXEHEC Hackathon, my team and I created “العساس” — an intelligent security system for agricultural fields.', postCta: 'Read the LinkedIn post' },
     education: { kicker: 'The foundation', title: 'Information systems, in practice.', inProgress: 'IN PROGRESS', degree: 'Licence Nationale en Informatique de Gestion', school: 'ESSECT — Université de Tunis', course1: 'Software engineering', course2: 'Web programming', course3: 'Databases & data warehouses', course4: 'Information systems (ERP, CRM)', course5: 'UML', bac: 'Baccalauréat Sciences Expérimentales', highSchool: 'Lycée Pilote Manouba' },
     learning: { kicker: 'Keep learning', title: 'Certifications? Only when verified.', note: 'Four verified certificates and course-completion records, read from my shared certificate folder.', verified: 'VERIFIED FROM SHARED FOLDER', view: 'View certificate', date: 'Date', issuer: 'Issuer', noteLabel: 'Note', linkedinLabel: 'FROM MY LINKEDIN', linkedinTitle: 'Certificate milestones I shared publicly', linkedinBody: 'I also shared the Smart2Gether GLINT Hackathon selection and the Excellentia International Institute training journey on LinkedIn.', linkedinCta: 'View LinkedIn activity ↗' },
@@ -29,6 +30,7 @@ const translations = {
     projects: { kicker: 'Projets sélectionnés', title: 'Des projets avec un point de vue.', note: 'Des produits en équipe, de la logique de plateforme et des expérimentations autour de fonctionnalités intelligentes.' },
     github: { kicker: 'Depuis GitHub', title: 'Plus de projets, directement depuis la source.', note: 'Une sélection de dépôts publics de mon profil GitHub, chacun avec sa propre couverture et son lien source.', agri: 'Interface d’intelligence agricole pour le suivi, la détection et l’assistance sur le terrain.', laravel: 'Ressource de présentation et d’apprentissage guidé des fondamentaux Laravel et des workflows CRUD.', sparkle: 'Expérience interactive et animée autour de MVC, CRUD, installation et simulations.', marketplace: 'Plateforme e-commerce multi-vendeurs Laravel 11 avec rôles, recommandations, messagerie et commandes.', telemed: 'Présentation soignée d’un concept de télémédecine sous forme de diaporama interactif.', f1: 'Projet de machine learning supervisé sur des données historiques de Formule 1 (2010–2024), avec prédiction des arrivées sur le podium.', open: 'Ouvrir le dépôt' },
     media: { kicker: 'Depuis LinkedIn', title: 'Voir les projets en mouvement.', note: 'De courtes démonstrations publiées sur mon activité LinkedIn, de l’architecture marketplace aux plateformes PHP sécurisées.', marketplaceTitle: 'Marketplace Pro', marketplaceBody: 'Marketplace Laravel 11 multi-vendeurs avec recommandations Gemini, RBAC et isolation des données.', laravelTitle: 'Ressource Laravel CRUD', laravelBody: 'Une ressource structurée qui explique les fondamentaux de Laravel et les opérations CRUD.', gamifyTitle: 'Gamify', gamifyBody: 'Boutique gaming néon combinant full-stack, APIs asynchrones et présentation produit.', challengeTitle: 'ChallengeHub', challengeBody: 'Plateforme sociale MVC avec couche de services, contrôles de sécurité et classement.', watch: 'Voir sur LinkedIn' },
+    design: { kicker: 'Design graphique', title: 'Des visuels, des id\u00e9es <em>qui \u00e9voluent.</em>', note: 'Les cr\u00e9ations dat\u00e9es suivent les dates d\u2019\u00e9v\u00e9nement affich\u00e9es; les visuels sans date visible viennent ensuite.', undated: 'DATE NON INDIQU\u00c9E', bakingType: 'VISUEL TEASER', bakingTitle: 'Visuel \u00ab Baking Soon \u00bb', bakingDescription: 'Visuel de pr\u00e9-lancement pour Brama Homemade Sweets, autour d\u2019une barre de progression \u00e0 80 %.', kickOffType: 'AFFICHE \u00c9V\u00c9NEMENTIELLE', kickOffTitle: 'Affiche du Hackathon Kick-Off', kickOffDescription: 'Visuel promotionnel du Hackathon Mart Ether Tunisie\u2013Alg\u00e9rie, avec la date et les informations pratiques.', gamingType: 'PROMOTION DE TOURNOI', gamingTitle: 'Affiche de tournoi gaming', gamingDescription: 'Une affiche dynamique qui associe le programme du tournoi \u00e0 un univers gaming n\u00e9on.', acquisitionType: 'AFFICHE DE CAMPAGNE', acquisitionTitle: 'The AI Acquisition System', acquisitionDescription: 'Visuel promotionnel pour un \u00e9v\u00e9nement autour du e-commerce et de l\u2019acquisition client par l\u2019IA.' },
     experience: { kicker: 'Au-delà du code', title: 'Apprendre en s’impliquant.', clubDate: 'SEPT. 2024 — AUJOURD’HUI', clubLabel: 'ASSOCIATION ÉTUDIANTE', clubTitle: 'Infolab ESSECT Tech Club', clubRole: 'Département Design', clubOne: 'Création de contenus visuels pour le club.', clubTwo: 'Participation aux activités et initiatives collectives.', clubThree: 'Contribution à l’organisation de « Freelance Now: The AI Era ».', marketingDate: '2020', marketingLabel: 'ASSOCIATION ÉTUDIANTE', marketingTitle: 'Tunivisions LPM', marketingRole: 'Membre · VP Marketing', marketingOne: 'Contribution aux initiatives marketing et de communication de l’association.', marketingTwo: 'Lien entre communication créative et réflexion autour des projets digitaux.', recognitionLabel: 'RECONNAISSANCE', recognitionTitle: 'Membre du mois · Infolab ESSECT', recognitionBody: 'Distinction obtenue pour une contribution régulière et une implication dans la communauté tech étudiante.', recognitionCta: 'Voir le profil', hackDate: '72 HEURES', hackLabel: 'HACKATHON INTERNATIONAL', hackTitle: 'Smart2Gether — العساس', hackRole: 'Système intelligent de sécurité pour les champs agricoles', hackOne: 'Création d’un concept en temps réel pour détecter les risques d’incendie, les intrusions humaines et les menaces animales.', hackTwo: 'Travail avec une équipe internationale de cinq personnes en Tunisie et en Algérie.', postLabel: 'DEPUIS MON LINKEDIN', postTitle: '72 heures. 5 inconnus. Une idée pour protéger des milliers d’agriculteurs.', postBody: 'Lors du Smart2Gether ESSECTXEHEC Hackathon, mon équipe et moi avons créé « العساس », un système intelligent de sécurité pour les champs agricoles.', postCta: 'Lire la publication LinkedIn' },
     education: { kicker: 'Les fondations', title: 'L’informatique de gestion, en pratique.', inProgress: 'EN COURS', degree: 'Licence Nationale en Informatique de Gestion', school: 'ESSECT — Université de Tunis', course1: 'Génie logiciel', course2: 'Programmation web', course3: 'Bases de données & entrepôts de données', course4: 'Systèmes d’information (ERP, CRM)', course5: 'UML', bac: 'Baccalauréat Sciences Expérimentales', highSchool: 'Lycée Pilote Manouba' },
     learning: { kicker: 'Continuer à apprendre', title: 'Certifications ? Seulement si elles sont vérifiées.', note: 'Quatre certificats et attestations vérifiés, lus depuis mon dossier partagé de certificats.', verified: 'VÉRIFIÉ DEPUIS LE DOSSIER PARTAGÉ', view: 'Voir le certificat', date: 'Date', issuer: 'Organisme', noteLabel: 'Note', linkedinLabel: 'DEPUIS MON LINKEDIN', linkedinTitle: 'Des étapes de certification partagées publiquement', linkedinBody: 'J’ai également partagé sur LinkedIn ma sélection au hackathon GLINT Smart2Gether et mon parcours de formation avec Excellentia International Institute.', linkedinCta: 'Voir mon activité LinkedIn ↗' },
@@ -49,6 +51,7 @@ const translations = {
     projects: { kicker: 'أعمال مختارة', title: 'مشاريع برؤية واضحة.', note: 'منتجات جماعية، منطق منصات، وتجارب مع ميزات ذكية.' },
     github: { kicker: 'من GitHub', title: 'أعمال إضافية، مباشرة من المصدر.', note: 'مجموعة من المستودعات العامة في حسابي على GitHub، لكل منها غلاف ورابط للمصدر.', agri: 'واجهة للذكاء الزراعي لمتابعة الحقول والكشف وتقديم الدعم.', laravel: 'مورد للعرض والتعلّم الموجّه حول أساسيات Laravel ومسارات CRUD.', sparkle: 'تجربة تفاعلية ومتحركة تشرح MVC وCRUD والتثبيت والمحاكاة.', marketplace: 'منصة تجارة إلكترونية متعددة البائعين بـ Laravel 11 مع الأدوار والتوصيات والرسائل والطلبات.', telemed: 'عرض متكامل لمفهوم الطب عن بعد في شكل شرائح تفاعلية.', f1: 'مشروع تعلّم آلي مُراقَب على بيانات سباقات الفورمولا 1 من 2010 إلى 2024، مع نماذج للتنبؤ ببلوغ منصة التتويج.', open: 'فتح المستودع' },
     media: { kicker: 'من LinkedIn', title: 'شاهد المشاريع وهي تعمل.', note: 'عروض قصيرة نشرتها على LinkedIn، من هندسة منصات التجارة إلى منصات PHP الآمنة.', marketplaceTitle: 'Marketplace Pro', marketplaceBody: 'منصة Laravel 11 متعددة البائعين مع توصيات Gemini وصلاحيات RBAC وعزل للبيانات.', laravelTitle: 'مورد Laravel CRUD', laravelBody: 'مورد تعليمي منظم يشرح أساسيات Laravel وعمليات CRUD.', gamifyTitle: 'Gamify', gamifyBody: 'متجر معدات ألعاب بتصميم نيون يجمع بين full-stack وواجهات API والعرض التجاري.', challengeTitle: 'ChallengeHub', challengeBody: 'منصة اجتماعية ببنية MVC وطبقة خدمات وضوابط أمان وترتيب للمستخدمين.', watch: 'شاهد على LinkedIn' },
+    design: { kicker: '\u0627\u0644\u062a\u0635\u0645\u064a\u0645 \u0627\u0644\u062c\u0631\u0627\u0641\u064a\u0643\u064a', title: '\u062a\u0635\u0627\u0645\u064a\u0645 \u0648\u0623\u0641\u0643\u0627\u0631 <em>\u062a\u062a\u0637\u0648\u0631.</em>', note: '\u0627\u0644\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u0645\u0624\u0631\u062e\u0629 \u0645\u0631\u062a\u0628\u0629 \u062d\u0633\u0628 \u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a \u0627\u0644\u0638\u0627\u0647\u0631\u0629\u060c \u0648\u062a\u0644\u064a\u0647\u0627 \u0627\u0644\u0623\u0639\u0645\u0627\u0644 \u0627\u0644\u062a\u064a \u0644\u0627 \u064a\u0638\u0647\u0631 \u062a\u0627\u0631\u064a\u062e\u0647\u0627.', undated: '\u0627\u0644\u062a\u0627\u0631\u064a\u062e \u063a\u064a\u0631 \u0645\u0630\u0643\u0648\u0631', bakingType: '\u062a\u0635\u0645\u064a\u0645 \u062a\u0634\u0648\u064a\u0642\u064a', bakingTitle: 'Baking Soon', bakingDescription: '\u062a\u0635\u0645\u064a\u0645 \u0642\u0628\u0644 \u0627\u0644\u0625\u0637\u0644\u0627\u0642 \u0644\u0640 Brama Homemade Sweets\u060c \u0645\u0639 \u0634\u0631\u064a\u0637 \u062a\u0642\u062f\u0645 \u0639\u0646\u062f 80\u066a.', kickOffType: '\u0645\u0644\u0635\u0642 \u0641\u0639\u0627\u0644\u064a\u0629', kickOffTitle: '\u0645\u0644\u0635\u0642 \u0627\u0646\u0637\u0644\u0627\u0642 \u0627\u0644\u0647\u0627\u0643\u0627\u062b\u0648\u0646', kickOffDescription: '\u062a\u0635\u0645\u064a\u0645 \u062a\u0631\u0648\u064a\u062c\u064a \u0644\u0641\u0639\u0627\u0644\u064a\u0629 Hackathon Mart Ether \u062a\u0648\u0646\u0633\u2013\u0627\u0644\u062c\u0632\u0627\u0626\u0631 \u0645\u0639 \u0627\u0644\u062a\u0627\u0631\u064a\u062e \u0648\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644.', gamingType: '\u062a\u0631\u0648\u064a\u062c \u0628\u0637\u0648\u0644\u0629', gamingTitle: '\u0645\u0644\u0635\u0642 \u0628\u0637\u0648\u0644\u0629 \u0623\u0644\u0639\u0627\u0628', gamingDescription: '\u0645\u0644\u0635\u0642 \u062d\u064a\u0648\u064a \u064a\u062c\u0645\u0639 \u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0628\u0637\u0648\u0644\u0629 \u0645\u0639 \u0623\u062c\u0648\u0627\u0621 \u0623\u0644\u0639\u0627\u0628 \u0646\u064a\u0648\u0646.', acquisitionType: '\u0645\u0644\u0635\u0642 \u062d\u0645\u0644\u0629', acquisitionTitle: 'The AI Acquisition System', acquisitionDescription: '\u062a\u0635\u0645\u064a\u0645 \u062a\u0631\u0648\u064a\u062c\u064a \u0644\u0641\u0639\u0627\u0644\u064a\u0629 \u062d\u0648\u0644 \u0627\u0644\u062a\u062c\u0627\u0631\u0629 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0648\u0627\u0643\u062a\u0633\u0627\u0628 \u0627\u0644\u0639\u0645\u0644\u0627\u0621 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a.' },
     experience: { kicker: 'ما وراء الكود', title: 'التعلّم عبر المشاركة.', clubDate: 'سبتمبر 2024 — الآن', clubLabel: 'نادي طلابي', clubTitle: 'نادي Infolab ESSECT التقني', clubRole: 'قسم التصميم', clubOne: 'إنشاء محتوى بصري للنادي.', clubTwo: 'المشاركة في أنشطة النادي والمبادرات الجماعية.', clubThree: 'المساهمة في تنظيم فعالية «Freelance Now: The AI Era».', marketingDate: '2020', marketingLabel: 'نادي طلابي', marketingTitle: 'Tunivisions LPM', marketingRole: 'عضوة · نائبة رئيسة التسويق', marketingOne: 'المساهمة في مبادرات التسويق والاتصال داخل النادي.', marketingTwo: 'الربط بين التواصل الإبداعي والتفكير في المشاريع الرقمية.', recognitionLabel: 'تقدير', recognitionTitle: 'عضوة الشهر · Infolab ESSECT', recognitionBody: 'تقدير للمساهمة المستمرة والانخراط في مجتمع التكنولوجيا الطلابي.', recognitionCta: 'عرض الملف', hackDate: '72 ساعة', hackLabel: 'هاكاثون دولي', hackTitle: 'Smart2Gether — العساس', hackRole: 'نظام ذكي لحماية الحقول الزراعية', hackOne: 'بناء مفهوم يعمل في الوقت الحقيقي لاكتشاف مخاطر الحرائق وتسلل الأشخاص وتهديدات الحيوانات.', hackTwo: 'العمل مع فريق دولي من خمسة أشخاص من تونس والجزائر.', postLabel: 'منشور LinkedIn', postTitle: '72 ساعة، 5 أشخاص لا يعرفون بعضهم، وفكرة تحمي آلاف الفلاحين.', postBody: 'خلال Smart2Gether ESSECTXEHEC Hackathon، أنشأت مع فريقي «العساس»، وهو نظام ذكي لحماية الحقول الزراعية.', postCta: 'اقرأ منشور LinkedIn' },
     education: { kicker: 'الأساس', title: 'إعلامية التصرف، في التطبيق.', inProgress: 'قيد الدراسة', degree: 'الإجازة الوطنية في إعلامية التصرف', school: 'ESSECT — جامعة تونس', course1: 'هندسة البرمجيات', course2: 'برمجة الويب', course3: 'قواعد البيانات ومستودعات البيانات', course4: 'نظم المعلومات (ERP، CRM)', course5: 'UML', bac: 'بكالوريا علوم تجريبية', highSchool: 'المعهد النموذجي بمنوبة' },
     learning: { kicker: 'التعلّم المستمر', title: 'الشهادات؟ فقط عند التثبّت.', note: 'أربع شهادات ووثائق إتمام تم التثبت منها وقراءتها من مجلد الشهادات المشترك.', verified: 'تم التثبت من المجلد المشترك', view: 'عرض الشهادة', date: 'التاريخ', issuer: 'الجهة المانحة', noteLabel: 'ملاحظة', linkedinLabel: 'من LinkedIn', linkedinTitle: 'محطات شهادات شاركتها علناً', linkedinBody: 'شاركت أيضاً على LinkedIn اختياري في هاكاثون GLINT Smart2Gether ومسار التكوين مع Excellentia International Institute.', linkedinCta: 'عرض نشاط LinkedIn ↗' },
@@ -93,6 +96,70 @@ function getText(path, language = currentLanguage) {
   return path.split('.').reduce((value, key) => value?.[key], translations[language]);
 }
 
+const designLabels = {
+  en: {
+    undated: 'DATE NOT SHOWN',
+    note: 'Browse all 16 designs; dated pieces come first in event-date order.',
+    gallery: 'Graphic design gallery',
+    pieces: 'Graphic design pieces',
+    previous: 'Previous designs',
+    next: 'Next designs',
+    position: (index, total, title) => `${index + 1} of ${total}: ${title}`,
+    types: {
+      apparel: 'APPAREL DESIGN', event: 'EVENT POSTER', awareness: 'AWARENESS POSTER',
+      recruitment: 'RECRUITMENT POSTER', film: 'FILM POSTER', cultural: 'CULTURAL DESIGN',
+      menu: 'FOOD MENU', product: 'PRODUCT DESIGN', teaser: 'PRODUCT TEASER'
+    }
+  },
+  fr: {
+    undated: 'DATE NON INDIQUÉE',
+    note: 'Parcourez les 16 créations ; les pièces datées suivent l’ordre des événements.',
+    gallery: 'Galerie de design graphique',
+    pieces: 'Créations graphiques',
+    previous: 'Créations précédentes',
+    next: 'Créations suivantes',
+    position: (index, total, title) => `${index + 1} sur ${total} : ${title}`,
+    types: {
+      apparel: 'DESIGN VESTIMENTAIRE', event: 'AFFICHE ÉVÉNEMENTIELLE', awareness: 'AFFICHE DE SENSIBILISATION',
+      recruitment: 'AFFICHE DE RECRUTEMENT', film: 'AFFICHE DE FILM', cultural: 'DESIGN CULTUREL',
+      menu: 'MENU', product: 'DESIGN PRODUIT', teaser: 'VISUEL TEASER'
+    }
+  },
+  ar: {
+    undated: 'التاريخ غير محدد',
+    note: 'تصفح جميع التصاميم الـ16؛ الأعمال المؤرخة مرتبة حسب تواريخ الفعاليات.',
+    gallery: 'معرض التصميم الجرافيكي',
+    pieces: 'أعمال التصميم',
+    previous: 'التصاميم السابقة',
+    next: 'التصاميم التالية',
+    position: (index, total, title) => `${index + 1} من ${total}: ${title}`,
+    types: {
+      apparel: 'تصميم ملابس', event: 'ملصق فعالية', awareness: 'ملصق توعوي',
+      recruitment: 'ملصق انتداب', film: 'ملصق فيلم', cultural: 'تصميم ثقافي',
+      menu: 'قائمة طعام', product: 'تصميم منتج', teaser: 'ملصق تشويقي'
+    }
+  }
+};
+
+const designItems = [
+  { image: '/assets/design-work/science-2k24-hoodie.webp', date: '2024', sortDate: 20240101, type: 'apparel', title: { en: 'Science 2K24 hoodie', fr: 'Sweat à capuche Science 2K24', ar: 'تصميم هودي Science 2K24' } },
+  { image: '/assets/design-work/kick-off-hackathon.webp', date: '06/02/2026', sortDate: 20260206, type: 'event', title: { en: 'Hackathon Mart Ether Kick-Off', fr: 'Kick-Off du Hackathon Mart Ether', ar: 'انطلاق هاكاثون Mart Ether' } },
+  { image: '/assets/design-work/gaming-tournament.webp', date: '11/02/2026', sortDate: 20260211, type: 'event', title: { en: 'Gaming tournament', fr: 'Tournoi gaming', ar: 'بطولة الألعاب' } },
+  { image: '/assets/design-work/ai-acquisition-system.webp', date: '26/11/2026', sortDate: 20261126, type: 'event', title: { en: 'The AI Acquisition System', fr: 'The AI Acquisition System', ar: 'نظام اكتساب العملاء بالذكاء الاصطناعي' } },
+  { image: '/assets/design-work/infolab-recruitment.webp', type: 'recruitment', title: { en: 'Infolab ESSECT recruitment', fr: 'Recrutement Infolab ESSECT', ar: 'انتداب Infolab ESSECT' } },
+  { image: '/assets/design-work/hogwarts-letter.webp', type: 'recruitment', title: { en: 'A Hogwarts acceptance letter', fr: 'Une lettre d’admission à Poudlard', ar: 'رسالة قبول في هوجورتس' } },
+  { image: '/assets/design-work/tunivisions-recruitment.webp', type: 'recruitment', title: { en: 'Tunivisions club recruitment', fr: 'Recrutement du club Tunivisions', ar: 'انتداب نادي Tunivisions' } },
+  { image: '/assets/design-work/cyberbullying-awareness.webp', type: 'awareness', title: { en: 'Cyberbullying awareness', fr: 'Sensibilisation au cyberharcèlement', ar: 'التوعية بالتنمر الإلكتروني' } },
+  { image: '/assets/design-work/killer-film-poster.webp', type: 'film', title: { en: 'K!LLER — episode 2', fr: 'K!LLER — épisode 2', ar: 'K!LLER — الحلقة الثانية' } },
+  { image: '/assets/design-work/martyrs-day-poster.webp', type: 'cultural', title: { en: 'Martyrs’ Day', fr: 'Fête des Martyrs', ar: 'عيد الشهداء' } },
+  { image: '/assets/design-work/tasty-bites-menu.webp', type: 'menu', title: { en: 'Tasty Bites menu', fr: 'Menu Tasty Bites', ar: 'قائمة Tasty Bites' } },
+  { image: '/assets/design-work/baking-soon-teaser.webp', type: 'teaser', title: { en: 'Baking Soon — Brama Homemade Sweets', fr: 'Bientôt — Brama Homemade Sweets', ar: 'قريباً — Brama Homemade Sweets' } },
+  { image: '/assets/design-work/brama-classic-cookies.webp', type: 'product', title: { en: 'Brama cookies — Classic', fr: 'Cookies Brama — Classic', ar: 'كوكيز Brama — كلاسيك' } },
+  { image: '/assets/design-work/brama-chocolate-cookies.webp', type: 'product', title: { en: 'Brama cookies — Chocolate', fr: 'Cookies Brama — Chocolate', ar: 'كوكيز Brama — شوكولاتة' } },
+  { image: '/assets/design-work/brama-pistachio-cookies.webp', type: 'product', title: { en: 'Brama cookies — Pistachio', fr: 'Cookies Brama — Pistache', ar: 'كوكيز Brama — فستق' } },
+  { image: '/assets/design-work/brama-mixed-cookies.webp', type: 'product', title: { en: 'Brama cookies — Mixed', fr: 'Cookies Brama — Assortiment', ar: 'كوكيز Brama — مشكّلة' } }
+];
+
 function applyTranslations() {
   document.documentElement.lang = currentLanguage;
   document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
@@ -103,10 +170,68 @@ function applyTranslations() {
     if (value.includes('<')) element.innerHTML = value;
     else element.textContent = value;
   });
+  renderDesignGallery();
   renderSkills();
   renderProjects();
   renderCertificates();
   updateThemeLabel();
+}
+
+function renderDesignGallery() {
+  const grid = $('#design-grid');
+  const labels = designLabels[currentLanguage];
+  const items = [...designItems].sort((left, right) => (left.sortDate || Number.MAX_SAFE_INTEGER) - (right.sortDate || Number.MAX_SAFE_INTEGER));
+
+  $('#design-carousel-note').textContent = labels.note;
+  $('#design-carousel').setAttribute('aria-label', labels.gallery);
+  grid.setAttribute('aria-label', labels.pieces);
+  $('#design-prev').setAttribute('aria-label', labels.previous);
+  $('#design-prev').firstElementChild.textContent = currentLanguage === 'ar' ? '›' : '‹';
+  $('#design-next').setAttribute('aria-label', labels.next);
+  $('#design-next').firstElementChild.textContent = currentLanguage === 'ar' ? '‹' : '›';
+
+  grid.replaceChildren(...items.map((item, index) => {
+    const article = document.createElement('article');
+    article.className = 'design-card';
+    article.setAttribute('role', 'group');
+    article.setAttribute('aria-roledescription', 'slide');
+    article.setAttribute('aria-label', labels.position(index, items.length, item.title[currentLanguage]));
+
+    const meta = document.createElement('div');
+    meta.className = 'design-card-meta';
+    const date = document.createElement('span');
+    date.textContent = item.date || labels.undated;
+    const type = document.createElement('span');
+    type.textContent = labels.types[item.type];
+    meta.append(date, type);
+
+    const artwork = document.createElement('a');
+    artwork.className = 'design-artwork';
+    artwork.href = item.image;
+    artwork.target = '_blank';
+    artwork.rel = 'noreferrer';
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = `${item.title[currentLanguage]} — ${labels.types[item.type]}`;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    artwork.append(image);
+
+    const copy = document.createElement('div');
+    copy.className = 'design-copy';
+    const title = document.createElement('h3');
+    title.textContent = item.title[currentLanguage];
+    copy.append(title);
+
+    article.append(meta, artwork, copy);
+    return article;
+  }));
+}
+
+function moveDesignCarousel(direction) {
+  const isRtl = currentLanguage === 'ar';
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  $('#design-grid').scrollBy({ left: direction * $('#design-grid').clientWidth * (isRtl ? -1 : 1), behavior: motion });
 }
 
 function renderSkills() {
@@ -173,6 +298,8 @@ $('#language-select').addEventListener('change', (event) => { currentLanguage = 
 $('#theme-toggle').addEventListener('click', () => { currentTheme = currentTheme === 'dark' ? 'light' : 'dark'; localStorage.setItem('ranim-theme', currentTheme); updateThemeLabel(); });
 $('#menu-toggle').addEventListener('click', () => { const menu = $('#mobile-menu'); const isOpen = menu.hidden; menu.hidden = !isOpen; $('#menu-toggle').setAttribute('aria-expanded', String(isOpen)); });
 $$('#mobile-menu a').forEach(link => link.addEventListener('click', () => { $('#mobile-menu').hidden = true; $('#menu-toggle').setAttribute('aria-expanded', 'false'); }));
+$('#design-prev').addEventListener('click', () => moveDesignCarousel(-1));
+$('#design-next').addEventListener('click', () => moveDesignCarousel(1));
 $('#projects-grid').addEventListener('click', (event) => { const projectButton = event.target.closest('[data-project]'); const lightboxButton = event.target.closest('[data-lightbox]'); if (projectButton) openProject(projectButton.dataset.project); if (lightboxButton) openLightbox(lightboxButton.dataset.lightbox); });
 $('#dialog-close').addEventListener('click', () => $('#project-dialog').close());
 $('#lightbox-close').addEventListener('click', () => $('#lightbox').close());
