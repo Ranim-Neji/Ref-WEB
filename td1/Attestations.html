@@ -1,0 +1,120 @@
+<!-- Fragment Attestations.html — inclus dans Admin.html via include('Attestations') -->
+<div id="att-module">
+  <h2>Attestations</h2>
+  <p class="sous-titre">Associez les PDF numerotes d'un dossier Drive aux participants eligibles (valides, presents, evaluateurs), puis envoyez-les par e-mail.</p>
+
+  <div class="ligne-form">
+    <div>
+      <label for="attFormation">Formation</label>
+      <select id="attFormation"><option value="">— Choisir —</option></select>
+    </div>
+    <div>
+      <label for="attDossier">ID du dossier Drive</label>
+      <input id="attDossier" type="text" placeholder="ID du dossier contenant 1.pdf, 2.pdf…">
+    </div>
+    <div class="btn-groupe">
+      <button type="button" id="attBtnPreview" class="btn">Previsualiser l'appariement</button>
+    </div>
+  </div>
+
+  <div id="attResultat" class="resultat" style="display:none"></div>
+
+  <div id="attTableZone" style="display:none">
+    <h3>Correspondance figee</h3>
+    <table class="table">
+      <thead><tr><th>N°</th><th>Participant</th><th>E-mail</th><th>PDF</th><th>Statut</th></tr></thead>
+      <tbody id="attCorps"></tbody>
+    </table>
+    <div class="ligne-form" style="margin-top:1rem">
+      <div style="flex:2">
+        <label for="attMessage">Message d'accompagnement</label>
+        <textarea id="attMessage" rows="3">Bonjour {prenom} {nom},\n\nVeuillez trouver ci-joint votre attestation de formation.\n\nCordialement,\nLe centre de formation</textarea>
+      </div>
+      <div class="btn-groupe" style="flex-direction:column">
+        <button type="button" id="attBtnConfirmer" class="btn btn-secondaire">Confirmer l'appariement</button>
+        <button type="button" id="attBtnSimuler" class="btn btn-secondaire">Simuler l'envoi</button>
+        <button type="button" id="attBtnEnvoyer" class="btn">Envoyer les attestations</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var appariementsCourants = [];
+  function attEl(id) { return document.getElementById(id); }
+  function attEch(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function attMsg(msg, ok) {
+    var r = attEl('attResultat');
+    r.style.display = 'block';
+    r.className = 'resultat ' + (ok ? 'ok' : 'ko');
+    r.innerHTML = attEch(msg);
+  }
+  function attJeton() { return sessionStorage.getItem('td1_jeton_admin') || ''; }
+  function attFormation() { return attEl('attFormation').value; }
+
+  window.attChargerFormations = function (formations) {
+    var sel = attEl('attFormation');
+    sel.innerHTML = '<option value="">— Choisir —</option>';
+    (formations || []).forEach(function (f) {
+      var o = document.createElement('option');
+      o.value = f.ID_Formation;
+      o.textContent = f.Titre + ' (' + f.Statut + ')';
+      sel.appendChild(o);
+    });
+  };
+
+  attEl('attBtnPreview').addEventListener('click', function () {
+    var dossier = attEl('attDossier').value.trim();
+    if (!attFormation() || !dossier) { attMsg('Choisissez une formation et saisissez l\'ID du dossier Drive.', false); return; }
+    attMsg('Previsualisation en cours…', true);
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (!r || !r.succes) { attMsg('Erreur : ' + ((r && r.erreur) || 'inconnue'), false); return; }
+        appariementsCourants = r.appariements || [];
+        var corps = attEl('attCorps');
+        corps.innerHTML = '';
+        appariementsCourants.forEach(function (a) {
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + a.numero + '</td><td>' + attEch(a.Prenom + ' ' + a.Nom) + '</td>' +
+            '<td>' + attEch(a.Email) + '</td><td>' + attEch(a.fichierNom || 'ABSENT') + '</td>' +
+            '<td>' + (a.statut === 'OK' ? 'OK' : '<b style="color:#b91c1c">FICHIER ABSENT</b>') + '</td>';
+          corps.appendChild(tr);
+        });
+        attMsg('Eligibles : ' + r.eligibles + ' | PDF manquants : ' + r.manquants +
+          (r.doublons && r.doublons.length ? ' | Doublons PDF n° ' + r.doublons.join(', ') : ''), true);
+        attEl('attTableZone').style.display = 'block';
+      })
+      .withFailureHandler(function (e) { attMsg('Erreur : ' + (e && e.message ? e.message : e), false); })
+      .adminPrevisualiserAttestations(attJeton(), attFormation(), dossier);
+  });
+
+  attEl('attBtnConfirmer').addEventListener('click', function () {
+    if (!appariementsCourants.length) { attMsg('Previsualisez d\'abord l\'appariement.', false); return; }
+    google.script.run
+      .withSuccessHandler(function (r) {
+        attMsg(r && r.succes ? 'Appariement confirme : ' + r.crees + ' association(s).' : 'Erreur : ' + ((r && r.erreur) || ''), !!(r && r.succes));
+      })
+      .withFailureHandler(function (e) { attMsg('Erreur : ' + (e && e.message ? e.message : e), false); })
+      .adminConfirmerAppariement(attJeton(), attFormation(), appariementsCourants);
+  });
+
+  function envoyer(simulation) {
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (!r) { attMsg('Reponse vide.', false); return; }
+        if (r.succes === false) { attMsg('Erreur : ' + (r.erreur || 'inconnue'), false); return; }
+        attMsg('Termine : ' + (r.envoyes || 0) + ' envoye(s), ' + (r.simules || 0) +
+          ' simule(s), ' + (r.echecs || 0) + ' echec(s).', (r.echecs || 0) === 0);
+      })
+      .withFailureHandler(function (e) { attMsg('Erreur : ' + (e && e.message ? e.message : e), false); })
+      .adminEnvoyerAttestations(attJeton(), attFormation(), attEl('attMessage').value, simulation);
+  }
+  attEl('attBtnSimuler').addEventListener('click', function () { envoyer(true); });
+  attEl('attBtnEnvoyer').addEventListener('click', function () {
+    if (!confirm('Envoyer réellement les attestations en piece jointe ?')) return;
+    envoyer(false);
+  });
+})();
+</script>

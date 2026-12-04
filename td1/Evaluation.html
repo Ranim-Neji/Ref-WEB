@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation — Centre de Formation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f1f4f9; color: #1f2937; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1rem; }
+  .carte { background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(30,58,138,.1); max-width: 460px; width: 100%; padding: 2rem; }
+  h1 { font-size: 1.3rem; color: #1e3a8a; margin-bottom: .3rem; }
+  .sous-titre { color: #6b7280; font-size: .9rem; margin-bottom: 1.2rem; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: .8rem 0 .25rem; }
+  input[type="email"], input[type="text"] { width: 100%; padding: .65rem .75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: .95rem; }
+  .critere { border: 1px solid #e5e7eb; border-radius: 10px; padding: .8rem; margin-top: .7rem; }
+  .critere h3 { font-size: .95rem; margin-bottom: .5rem; }
+  .notes { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .notes label { display: flex; align-items: center; gap: .25rem; font-weight: 400; font-size: .85rem; margin: 0; cursor: pointer; }
+  .notes input { width: auto; }
+  .btn { width: 100%; margin-top: 1.2rem; border: none; border-radius: 10px; padding: .75rem; font-size: 1rem; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .resultat { margin-top: 1.2rem; padding: .9rem 1rem; border-radius: 10px; font-size: .9rem; display: none; }
+  .resultat.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .resultat.ko { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .retour { display: inline-block; margin-top: 1rem; font-size: .85rem; color: #2563eb; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="carte">
+  <h1>Votre evaluation</h1>
+  <p class="sous-titre">Notez la formation de 1 (faible) a 5 (excellent) sur cinq criteres.</p>
+  <form id="formEval" novalidate>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" required autocomplete="email">
+    <label for="code">Code d'acces</label>
+    <input id="code" type="text" required autocomplete="off" placeholder="Code recu par e-mail">
+    <div id="criteres" style="display:none">
+      <div class="critere"><h3>1. Qualite du contenu</h3><div class="notes" data-c="C1"></div></div>
+      <div class="critere"><h3>2. Pedagogie et rythme</h3><div class="notes" data-c="C2"></div></div>
+      <div class="critere"><h3>3. Competence des formateurs</h3><div class="notes" data-c="C3"></div></div>
+      <div class="critere"><h3>4. Organisation et logistique</h3><div class="notes" data-c="C4"></div></div>
+      <div class="critere"><h3>5. Recommandation globale</h3><div class="notes" data-c="C5"></div></div>
+    </div>
+    <button type="submit" id="btn" class="btn">Envoyer mon evaluation</button>
+  </form>
+  <div id="resultat" class="resultat"></div>
+  <a class="retour" href="?page=inscription">← Retour au catalogue</a>
+</div>
+<script>
+(function () {
+  'use strict';
+  var enCours = false;
+  function el(id) { return document.getElementById(id); }
+  function echapper(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // Construire les boutons 1-5 pour chaque critere.
+  document.querySelectorAll('.notes').forEach(function (div) {
+    var c = div.getAttribute('data-c');
+    for (var n = 1; n <= 5; n++) {
+      var lab = document.createElement('label');
+      lab.innerHTML = '<input type="radio" name="' + c + '" value="' + n + '">' + n;
+      div.appendChild(lab);
+    }
+  });
+
+  el('formEval').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (enCours) return;
+    var email = el('email').value.trim();
+    var code = el('code').value.trim();
+    var res = el('resultat');
+    res.style.display = 'none';
+    if (!email || !code) {
+      res.className = 'resultat ko'; res.innerHTML = 'Renseignez votre e-mail et votre code d\'acces.';
+      res.style.display = 'block'; return;
+    }
+    var notes = {};
+    var manquants = [];
+    ['C1','C2','C3','C4','C5'].forEach(function (c) {
+      var sel = document.querySelector('input[name="' + c + '"]:checked');
+      if (sel) notes[c] = parseInt(sel.value, 10); else manquants.push(c);
+    });
+    if (manquants.length) {
+      res.className = 'resultat ko';
+      res.innerHTML = 'Merci de noter les cinq criteres de 1 a 5.';
+      res.style.display = 'block'; return;
+    }
+    enCours = true;
+    el('btn').disabled = true;
+    el('btn').textContent = 'Envoi en cours…';
+    google.script.run
+      .withSuccessHandler(function (r) {
+        enCours = false;
+        el('btn').disabled = false;
+        el('btn').textContent = 'Envoyer mon evaluation';
+        res.className = 'resultat ' + (r && r.succes ? 'ok' : 'ko');
+        res.innerHTML = echapper(r && r.message ? r.message : 'Reponse inattendue.');
+        res.style.display = 'block';
+        if (r && r.succes) {
+          document.querySelectorAll('input[type="radio"]').forEach(function (x) { x.checked = false; });
+        }
+      })
+      .withFailureHandler(function (err) {
+        enCours = false;
+        el('btn').disabled = false;
+        el('btn').textContent = 'Envoyer mon evaluation';
+        res.className = 'resultat ko';
+        res.innerHTML = 'Erreur reseau : ' + echapper(err && err.message ? err.message : err);
+        res.style.display = 'block';
+      })
+      .soumettreEvaluation(email, code, notes);
+  });
+})();
+</script>
+</body>
+</html>

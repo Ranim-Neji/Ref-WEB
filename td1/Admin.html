@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Centre de Formation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f1f4f9; color: #1f2937; }
+  header { background: #1e3a8a; color: #fff; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  header h1 { font-size: 1.2rem; }
+  nav { display: flex; gap: .3rem; flex-wrap: wrap; padding: .6rem 1rem; background: #fff; border-bottom: 1px solid #e5e7eb; }
+  nav button { border: none; background: none; padding: .5rem .9rem; border-radius: 8px; font-size: .9rem; cursor: pointer; color: #374151; }
+  nav button.actif { background: #2563eb; color: #fff; }
+  main { max-width: 1150px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  section { display: none; background: #fff; border-radius: 14px; padding: 1.3rem; box-shadow: 0 4px 14px rgba(30,58,138,.07); margin-bottom: 1rem; }
+  section.actif { display: block; }
+  h2 { color: #1e3a8a; font-size: 1.1rem; margin-bottom: .8rem; }
+  h3 { font-size: .95rem; margin: 1rem 0 .5rem; color: #374151; }
+  .sous-titre { color: #6b7280; font-size: .85rem; margin-bottom: .8rem; }
+  .table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  .table th, .table td { padding: .5rem .6rem; border-bottom: 1px solid #eef2f7; text-align: left; vertical-align: top; }
+  .table th { background: #f8fafc; font-weight: 600; color: #4b5563; }
+  .table tr:hover td { background: #f8fafc; }
+  .badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+  .badge.attente { background: #fef3c7; color: #92400e; }
+  .badge.validee { background: #d1fae5; color: #065f46; }
+  .badge.refusee { background: #fee2e2; color: #991b1b; }
+  .badge.publiee { background: #dbeafe; color: #1e40af; }
+  .badge.archivee { background: #e5e7eb; color: #4b5563; }
+  .btn { border: none; border-radius: 8px; padding: .45rem .85rem; font-size: .82rem; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primaire { background: #2563eb; color: #fff; }
+  .btn-secondaire { background: #e5e7eb; color: #374151; }
+  .btn-danger { background: #fee2e2; color: #991b1b; }
+  .btn-ok { background: #059669; color: #fff; }
+  .btn-petit { padding: .25rem .55rem; font-size: .75rem; }
+  .ligne-form { display: flex; gap: .8rem; flex-wrap: wrap; align-items: flex-end; }
+  .ligne-form > div { flex: 1; min-width: 140px; }
+  label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .25rem; }
+  input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: .88rem; }
+  textarea { font-family: inherit; }
+  .resultat { margin-top: .8rem; padding: .7rem .9rem; border-radius: 10px; font-size: .88rem; display: none; }
+  .resultat.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+  .resultat.ko { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .login-box { max-width: 400px; margin: 4rem auto; background: #fff; padding: 2rem; border-radius: 16px; box-shadow: 0 8px 30px rgba(30,58,138,.12); }
+  .login-box h1 { color: #1e3a8a; margin-bottom: .4rem; }
+  .spinner { display: inline-block; width: 1.2rem; height: 1.2rem; border: 3px solid #dbeafe; border-top-color: #2563eb; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .etat { text-align: center; padding: 1.5rem; color: #6b7280; }
+  .actions-cell { white-space: nowrap; }
+  .actions-cell .btn { margin-right: .3rem; }
+</style>
+</head>
+<body>
+<div id="login" class="login-box">
+  <h1>Espace administrateur</h1>
+  <p class="sous-titre">Saisissez le code administrateur pour acceder au tableau de bord.</p>
+  <form id="formLogin">
+    <label for="codeAdmin">Code administrateur</label>
+    <input id="codeAdmin" type="password" required autocomplete="off">
+    <button type="submit" class="btn btn-primaire" style="width:100%;margin-top:1rem">Se connecter</button>
+  </form>
+  <div id="loginResultat" class="resultat"></div>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <h1>Administration — Centre de Formation</h1>
+    <button id="btnLogout" class="btn btn-secondaire">Deconnexion</button>
+  </header>
+  <nav>
+    <button data-page="formations" class="actif">Formations</button>
+    <button data-page="inscriptions">Inscriptions</button>
+    <button data-page="notifications">Notifications</button>
+    <button data-page="presences">Presences</button>
+    <button data-page="evaluations">Evaluations</button>
+    <button data-page="attestations">Attestations</button>
+  </nav>
+  <main>
+    <section id="page-formations" class="actif">
+      <h2>Formations</h2>
+      <div class="ligne-form">
+        <div><label>Titre</label><input id="frmTitre"></div>
+        <div><label>Categorie</label><input id="frmCategorie"></div>
+        <div><label>Duree</label><input id="frmDuree" placeholder="ex: 3 jours"></div>
+        <div><label>Prix (DT)</label><input id="frmPrix" type="number" min="0" step="0.01"></div>
+        <div><label>Capacite</label><input id="frmCapacite" type="number" min="1"></div>
+        <div><label>Statut</label>
+          <select id="frmStatut"><option>Publiée</option><option>Brouillon</option><option>Archivée</option></select>
+        </div>
+      </div>
+      <div class="ligne-form" style="margin-top:.6rem">
+        <div style="flex:2"><label>Description</label><input id="frmDescription"></div>
+        <div><label>Date debut</label><input id="frmDateDebut" placeholder="AAAA-MM-JJ"></div>
+        <div><label>Date fin</label><input id="frmDateFin" placeholder="AAAA-MM-JJ"></div>
+        <div class="btn-groupe" style="display:flex;gap:.5rem">
+          <button id="btnAjouterFormation" class="btn btn-primaire">Ajouter</button>
+          <button id="btnModifierFormation" class="btn btn-secondaire" disabled>Modifier</button>
+          <button id="btnResetFormation" class="btn btn-secondaire">Reinitialiser</button>
+        </div>
+      </div>
+      <input type="hidden" id="frmId">
+      <div id="frmResultat" class="resultat"></div>
+      <h3>Liste des formations</h3>
+      <div id="etatFormations" class="etat"><span class="spinner"></span> Chargement…</div>
+      <table class="table" id="tableFormations" style="display:none">
+        <thead><tr><th>Titre</th><th>Categorie</th><th>Prix</th><th>Capacite</th><th>Inscrits</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="page-inscriptions">
+      <h2>Inscriptions</h2>
+      <div class="ligne-form">
+        <div>
+          <label>Filtrer par formation</label>
+          <select id="filtreFormation"><option value="">Toutes</option></select>
+        </div>
+        <div class="btn-groupe"><button id="btnChargerInscriptions" class="btn btn-primaire">Actualiser</button></div>
+      </div>
+      <div id="etatInscriptions" class="etat"><span class="spinner"></span> Chargement…</div>
+      <table class="table" id="tableInscriptions" style="display:none">
+        <thead><tr><th>Nom</th><th>Contact</th><th>Formation</th><th>Date</th><th>Statut</th><th>Decision</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="insResultat" class="resultat"></div>
+    </section>
+
+    <section id="page-notifications">
+      <h2>Confirmations par e-mail</h2>
+      <div class="ligne-form">
+        <div>
+          <label>Formation</label>
+          <select id="notifFormation"><option value="">— Choisir —</option></select>
+        </div>
+        <div class="btn-groupe">
+          <button id="btnApercuNotif" class="btn btn-secondaire">Previsualiser</button>
+          <button id="btnSimulNotif" class="btn btn-secondaire">Simuler l'envoi</button>
+          <button id="btnEnvoyerNotif" class="btn btn-ok">Envoyer les confirmations</button>
+        </div>
+      </div>
+      <div id="notifResultat" class="resultat"></div>
+      <h3>Destinataires (inscrits validés)</h3>
+      <table class="table" id="tableNotif" style="display:none">
+        <thead><tr><th>Nom</th><th>E-mail</th><th>Deja notifie</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="page-presences">
+      <h2>Presences</h2>
+      <div class="ligne-form">
+        <div>
+          <label>Formation</label>
+          <select id="presenceFormation"><option value="">Toutes</option></select>
+        </div>
+        <div class="btn-groupe"><button id="btnChargerPresences" class="btn btn-primaire">Actualiser</button></div>
+      </div>
+      <div id="etatPresences" class="etat"><span class="spinner"></span> Chargement…</div>
+      <table class="table" id="tablePresences" style="display:none">
+        <thead><tr><th>Participant</th><th>E-mail</th><th>Formation</th><th>Date de pointage</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="page-evaluations">
+      <h2>Resultats des evaluations</h2>
+      <div class="ligne-form">
+        <div>
+          <label>Formation</label>
+          <select id="evalFormation"><option value="">— Choisir —</option></select>
+        </div>
+        <div class="btn-groupe"><button id="btnStatsEval" class="btn btn-primaire">Calculer les moyennes</button></div>
+      </div>
+      <div id="evalResultat" class="resultat"></div>
+      <table class="table" id="tableEval" style="display:none">
+        <thead><tr><th>Criteres</th><th>Moyenne</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="page-attestations">
+      <?!= include('Attestations.html') ?>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var jeton = sessionStorage.getItem('td1_jeton_admin') || '';
+  var formationsCache = [];
+
+  function el(id) { return document.getElementById(id); }
+  function echapper(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function badge(statut) {
+    var cls = 'badge ' + String(statut || '').toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-');
+    return '<span class="badge ' + cls + '">' + echapper(statut) + '</span>';
+  }
+  function msg(id, texte, ok) {
+    var r = el(id);
+    r.style.display = 'block';
+    r.className = 'resultat ' + (ok ? 'ok' : 'ko');
+    r.innerHTML = echapper(texte);
+  }
+  function vide(id) { el(id).style.display = 'none'; el(id).innerHTML = ''; }
+  function erreurAppel(err) { return 'Erreur : ' + (err && err.message ? err.message : err); }
+
+  function run(fn, params, ok, ko) {
+    var runner = google.script.run.withSuccessHandler(function (r) {
+      if (r && r.codeAcces === 'NON_AUTORISE') {
+        sessionStorage.removeItem('td1_jeton_admin');
+        location.reload();
+        return;
+      }
+      ok(r);
+    }).withFailureHandler(function (e) { ko ? ko(e) : msg('insResultat', erreurAppel(e), false); });
+    runner[fn].apply(runner, params);
+  }
+
+  // ---------- Login ----------
+  el('formLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    google.script.run
+      .withSuccessHandler(function (r) {
+        if (r && r.succes) {
+          jeton = r.jeton;
+          sessionStorage.setItem('td1_jeton_admin', jeton);
+          demarrer();
+        } else {
+          msg('loginResultat', (r && r.erreur) || 'Code incorrect.', false);
+        }
+      })
+      .withFailureHandler(function (err) { msg('loginResultat', erreurAppel(err), false); })
+      .adminConnecter(el('codeAdmin').value.trim());
+  });
+
+  el('btnLogout').addEventListener('click', function () {
+    google.script.run.adminDeconnecter(jeton);
+    sessionStorage.removeItem('td1_jeton_admin');
+    location.reload();
+  });
+
+  // ---------- Navigation ----------
+  document.querySelectorAll('nav button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('nav button').forEach(function (x) { x.classList.remove('actif'); });
+      document.querySelectorAll('main section').forEach(function (s) { s.classList.remove('actif'); });
+      b.classList.add('actif');
+      el('page-' + b.getAttribute('data-page')).classList.add('actif');
+      chargerPage(b.getAttribute('data-page'));
+    });
+  });
+
+  function chargerPage(page) {
+    if (page === 'formations') chargerFormations();
+    else if (page === 'inscriptions') chargerInscriptions();
+    else if (page === 'presences') chargerPresences();
+    else if (page === 'notifications') chargerNotifFormations();
+    else if (page === 'evaluations') chargerEvalFormations();
+  }
+
+  // ---------- Formations ----------
+  function remplirSelects() {
+    ['filtreFormation', 'notifFormation', 'presenceFormation', 'evalFormation'].forEach(function (id) {
+      var sel = el(id);
+      var courant = sel.value;
+      sel.innerHTML = '<option value="">' + (id === 'filtreFormation' || id === 'presenceFormation' ? 'Toutes' : '— Choisir —') + '</option>';
+      formationsCache.forEach(function (f) {
+        var o = document.createElement('option');
+        o.value = f.ID_Formation;
+        o.textContent = f.Titre;
+        sel.appendChild(o);
+      });
+      sel.value = courant;
+    });
+    if (window.attChargerFormations) window.attChargerFormations(formationsCache);
+  }
+
+  function chargerFormations() {
+    el('etatFormations').style.display = 'block';
+    el('tableFormations').style.display = 'none';
+    run('adminListerFormations', [jeton], function (r) {
+      el('etatFormations').style.display = 'none';
+      if (!r || !r.succes) { msg('frmResultat', 'Erreur de chargement.', false); return; }
+      formationsCache = r.formations || [];
+      remplirSelects();
+      var tbody = el('tableFormations').querySelector('tbody');
+      tbody.innerHTML = '';
+      formationsCache.forEach(function (f) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + echapper(f.Titre) + '</td><td>' + echapper(f.Categorie) + '</td>' +
+          '<td>' + echapper(f.Prix) + '</td><td>' + echapper(f.Capacite) + '</td><td>' + echapper(f.inscrits || 0) + '</td>' +
+          '<td>' + badge(f.Statut) + '</td>' +
+          '<td class="actions-cell">' +
+          '<button class="btn btn-secondaire btn-petit" data-edit="' + echapper(f.ID_Formation) + '">Modifier</button>' +
+          '<button class="btn btn-danger btn-petit" data-del="' + echapper(f.ID_Formation) + '">Supprimer</button>' +
+          '<button class="btn btn-secondaire btn-petit" data-arch="' + echapper(f.ID_Formation) + '">Archiver</button></td>';
+        tbody.appendChild(tr);
+      });
+      el('tableFormations').style.display = 'table';
+      tbody.querySelectorAll('[data-edit]').forEach(function (b) {
+        b.addEventListener('click', function () { remplirFormulaireFormation(b.getAttribute('data-edit')); });
+      });
+      tbody.querySelectorAll('[data-del]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!confirm('Supprimer cette formation ?')) return;
+          run('adminSupprimerFormation', [b.getAttribute('data-del'), jeton], function (r2) {
+            msg('frmResultat', r2 && r2.succes ? 'Formation supprimee.' : ((r2 && r2.erreurs) || ['Erreur'])[0], !!(r2 && r2.succes));
+            chargerFormations();
+          });
+        });
+      });
+      tbody.querySelectorAll('[data-arch]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          run('adminDesactiverFormation', [b.getAttribute('data-arch'), jeton], function () { chargerFormations(); });
+        });
+      });
+    });
+  }
+
+  function remplirFormulaireFormation(id) {
+    var f = formationsCache.filter(function (x) { return x.ID_Formation === id; })[0];
+    if (!f) return;
+    el('frmId').value = f.ID_Formation;
+    el('frmTitre').value = f.Titre || '';
+    el('frmDescription').value = f.Description || '';
+    el('frmCategorie').value = f.Categorie || '';
+    el('frmDuree').value = f.Duree || '';
+    el('frmPrix').value = f.Prix || '';
+    el('frmDateDebut').value = f.Date_Debut || '';
+    el('frmDateFin').value = f.Date_Fin || '';
+    el('frmCapacite').value = f.Capacite || '';
+    el('frmStatut').value = f.Statut || 'Publiée';
+    el('btnModifierFormation').disabled = false;
+  }
+
+  function lireFormulaireFormation() {
+    return {
+      Titre: el('frmTitre').value, Description: el('frmDescription').value,
+      Categorie: el('frmCategorie').value, Duree: el('frmDuree').value,
+      Prix: el('frmPrix').value, Date_Debut: el('frmDateDebut').value,
+      Date_Fin: el('frmDateFin').value, Capacite: el('frmCapacite').value,
+      Statut: el('frmStatut').value
+    };
+  }
+
+  function resetFormation() {
+    el('frmId').value = '';
+    ['frmTitre','frmDescription','frmCategorie','frmDuree','frmPrix','frmDateDebut','frmDateFin','frmCapacite'].forEach(function (i) { el(i).value = ''; });
+    el('frmStatut').value = 'Publiée';
+    el('btnModifierFormation').disabled = true;
+  }
+
+  el('btnAjouterFormation').addEventListener('click', function () {
+    run('adminAjouterFormation', [lireFormulaireFormation(), jeton], function (r) {
+      msg('frmResultat', r && r.succes ? 'Formation ajoutee.' : (((r && r.erreurs) || ['Erreur']).join(' ')), !!(r && r.succes));
+      if (r && r.succes) { resetFormation(); chargerFormations(); }
+    });
+  });
+  el('btnModifierFormation').addEventListener('click', function () {
+    var id = el('frmId').value;
+    if (!id) return;
+    run('adminModifierFormation', [id, lireFormulaireFormation(), jeton], function (r) {
+      msg('frmResultat', r && r.succes ? 'Formation modifiee.' : (((r && r.erreurs) || ['Erreur']).join(' ')), !!(r && r.succes));
+      if (r && r.succes) { resetFormation(); chargerFormations(); }
+    });
+  });
+  el('btnResetFormation').addEventListener('click', resetFormation);
+
+  // ---------- Inscriptions ----------
+  function chargerInscriptions() {
+    el('etatInscriptions').style.display = 'block';
+    el('tableInscriptions').style.display = 'none';
+    run('adminListerInscriptions', [jeton, el('filtreFormation').value], function (r) {
+      el('etatInscriptions').style.display = 'none';
+      if (!r || !r.succes) { msg('insResultat', 'Erreur de chargement.', false); return; }
+      var tbody = el('tableInscriptions').querySelector('tbody');
+      tbody.innerHTML = '';
+      (r.inscriptions || []).forEach(function (i) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + echapper(i.Prenom + ' ' + i.Nom) + '</td>' +
+          '<td>' + echapper(i.Email) + '<br><small>' + echapper(i.Telephone) + '</small></td>' +
+          '<td>' + echapper(i.Titre_Formation) + '</td><td>' + echapper((i.Date_Inscription || '').substring(0, 10)) + '</td>' +
+          '<td>' + badge(i.Statut_Validation) + '</td><td><small>' + echapper(i.Critere_Validation || '') + '</small></td>' +
+          '<td class="actions-cell">' +
+          (i.Statut_Validation === 'En attente' ?
+            '<button class="btn btn-ok btn-petit" data-val="' + echapper(i.ID_Inscription) + '">Valider</button>' +
+            '<button class="btn btn-danger btn-petit" data-ref="' + echapper(i.ID_Inscription) + '">Refuser</button>' : '') +
+          '<button class="btn btn-secondaire btn-petit" data-jet="' + echapper(i.ID_Inscription) + '">Code acces</button>' +
+          '<button class="btn btn-danger btn-petit" data-sup="' + echapper(i.ID_Inscription) + '">Suppr.</button></td>';
+        tbody.appendChild(tr);
+      });
+      el('tableInscriptions').style.display = 'table';
+      tbody.querySelectorAll('[data-val]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var critere = prompt('Critere de validation (optionnel) :', 'Dossier complet et conforme');
+          if (critere === null) return;
+          run('adminValiderInscription', [b.getAttribute('data-val'), critere, jeton], function (r2) {
+            msg('insResultat', r2 && r2.succes ? 'Inscription validee.' : 'Erreur.', !!(r2 && r2.succes));
+            chargerInscriptions();
+          });
+        });
+      });
+      tbody.querySelectorAll('[data-ref]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var critere = prompt('Motif du refus :', '');
+          if (critere === null) return;
+          run('adminRefuserInscription', [b.getAttribute('data-ref'), critere, jeton], function (r2) {
+            msg('insResultat', r2 && r2.succes ? 'Inscription refusee.' : 'Erreur.', !!(r2 && r2.succes));
+            chargerInscriptions();
+          });
+        });
+      });
+      tbody.querySelectorAll('[data-jet]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          run('adminRegenererJetonParticipant', [b.getAttribute('data-jet'), jeton], function (r2) {
+            if (r2 && r2.succes) {
+              prompt('Code d\'acces participant (a communiquer) :', r2.jeton);
+            } else { msg('insResultat', 'Generation du code impossible.', false); }
+          });
+        });
+      });
+      tbody.querySelectorAll('[data-sup]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (!confirm('Supprimer cette inscription ?')) return;
+          run('adminSupprimerInscription', [b.getAttribute('data-sup'), jeton], function (r2) {
+            msg('insResultat', r2 && r2.succes ? 'Inscription supprimee.' : (((r2 && r2.erreurs) || ['Erreur'])[0]), !!(r2 && r2.succes));
+            chargerInscriptions();
+          });
+        });
+      });
+    });
+  }
+  el('btnChargerInscriptions').addEventListener('click', chargerInscriptions);
+  el('filtreFormation').addEventListener('change', chargerInscriptions);
+
+  // ---------- Notifications ----------
+  function chargerNotifFormations() { /* selects deja remplis par chargerFormations */ }
+  el('btnApercuNotif').addEventListener('click', function () {
+    run('adminApercuNotifications', [jeton, el('notifFormation').value], function (r) {
+      if (!r || !r.succes) { msg('notifResultat', 'Erreur.', false); return; }
+      var tbody = el('tableNotif').querySelector('tbody');
+      tbody.innerHTML = '';
+      (r.destinataires || []).forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + echapper(d.Prenom + ' ' + d.Nom) + '</td><td>' + echapper(d.Email) + '</td>' +
+          '<td>' + (d.dejaNotifie ? 'Oui' : 'Non') + '</td>';
+        tbody.appendChild(tr);
+      });
+      el('tableNotif').style.display = 'table';
+      msg('notifResultat', 'Formation : ' + (r.formation || '') + ' — ' + (r.destinataires || []).length + ' destinataire(s).', true);
+    });
+  });
+  function envoyerNotifications(simulation) {
+    run('adminEnvoyerConfirmations', [jeton, el('notifFormation').value, simulation], function (r) {
+      if (!r) { msg('notifResultat', 'Reponse vide.', false); return; }
+      if (r.succes === false) { msg('notifResultat', 'Erreur : ' + (r.erreur || ''), false); return; }
+      msg('notifResultat', 'Termine : ' + (r.envoyes || 0) + ' envoye(s), ' + (r.simules || 0) +
+        ' simule(s), ' + (r.echecs || 0) + ' echec(s).', (r.echecs || 0) === 0);
+    });
+  }
+  el('btnSimulNotif').addEventListener('click', function () { envoyerNotifications(true); });
+  el('btnEnvoyerNotif').addEventListener('click', function () {
+    if (!confirm('Envoyer réellement les e-mails de confirmation ?')) return;
+    envoyerNotifications(false);
+  });
+
+  // ---------- Presences ----------
+  function chargerPresences() {
+    el('etatPresences').style.display = 'block';
+    el('tablePresences').style.display = 'none';
+    run('adminListerPresences', [jeton, el('presenceFormation').value], function (r) {
+      el('etatPresences').style.display = 'none';
+      if (!r || !r.succes) { msg('insResultat', 'Erreur.', false); return; }
+      var tbody = el('tablePresences').querySelector('tbody');
+      tbody.innerHTML = '';
+      (r.presences || []).forEach(function (p) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + echapper(p.Prenom + ' ' + p.Nom) + '</td><td>' + echapper(p.Email) + '</td>' +
+          '<td>' + echapper(p.ID_Formation) + '</td><td>' + echapper((p.Date_Pointage || '').replace('T', ' ').substring(0, 19)) + '</td>';
+        tbody.appendChild(tr);
+      });
+      el('tablePresences').style.display = 'table';
+    });
+  }
+  el('btnChargerPresences').addEventListener('click', chargerPresences);
+  el('presenceFormation').addEventListener('change', chargerPresences);
+
+  // ---------- Evaluations ----------
+  function chargerEvalFormations() { /* select deja rempli */ }
+  el('btnStatsEval').addEventListener('click', function () {
+    run('adminStatsEvaluations', [jeton, el('evalFormation').value], function (r) {
+      if (!r || !r.succes) { msg('evalResultat', 'Erreur.', false); return; }
+      var tbody = el('tableEval').querySelector('tbody');
+      tbody.innerHTML = '';
+      var libelles = { C1: 'C1 — Qualite du contenu', C2: 'C2 — Pedagogie', C3: 'C3 — Formateurs', C4: 'C4 — Organisation', C5: 'C5 — Recommandation' };
+      Object.keys(r.moyennes).forEach(function (c) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + echapper(libelles[c] || c) + '</td><td><b>' + r.moyennes[c] + ' / 5</b></td>';
+        tbody.appendChild(tr);
+      });
+      el('tableEval').style.display = 'table';
+      msg('evalResultat', 'Nombre de reponses : ' + r.nombreReponses, true);
+    });
+  });
+
+  // ---------- Demarrage ----------
+  function demarrer() {
+    if (!jeton) { el('login').style.display = 'block'; return; }
+    el('login').style.display = 'none';
+    el('app').style.display = 'block';
+    chargerFormations();
+    chargerInscriptions();
+    chargerPresences();
+  }
+  demarrer();
+})();
+</script>
+</body>
+</html>
